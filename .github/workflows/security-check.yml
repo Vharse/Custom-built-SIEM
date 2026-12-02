@@ -15,23 +15,23 @@ permissions:
 
 jobs:
   sast:
-    uses: ./.github/workflows/sast.yml
+    uses: Vharse/Devsecops-Automation-Engine/.github/workflows/sast.yml@main
     secrets:
       SONAR_HOST_URL: ${{ secrets.SONAR_HOST_URL }}
       SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
       SEMGREP_APP_TOKEN: ${{ secrets.SEMGREP_APP_TOKEN }}
 
   secret-scanning:
-    uses: ./.github/workflows/secret-scanning.yml
+    uses: ./.github/workflows/secret-scanning.yml@main
 
   container-and-sbom:
-    uses: ./.github/workflows/container-sbom.yml
+    uses: Vharse/Devsecops-Automation-Engine/.github/workflows/container-sbom.yml@main
     secrets:
       DEFECTDOJO_URL: ${{ secrets.DEFECTDOJO_URL }}
       DEFECTDOJO_API_KEY: ${{ secrets.DEFECTDOJO_API_KEY }}
 
   iac-and-opa:
-    uses: ./.github/workflows/iac-opa.yml
+    uses: Vharse/Devsecops-Automation-Engine/.github/workflows/iac-opa.yml@main
 
   scorecard-audit:
     if: github.ref == 'refs/heads/main' || github.event_name == 'pull_request'
@@ -40,19 +40,19 @@ jobs:
       actions: read
       security-events: write
       id-token: write
-    uses: ./.github/workflows/scorecard.yml
+    uses: Vharse/Devsecops-Automation-Engine/.github/workflows/scorecard.yml@main
 
   siem-telemetry:
     permissions:
       contents: read
-    uses: ./.github/workflows/siem-telemetry.yml
+    uses: Vharse/Devsecops-Automation-Engine/.github/workflows/siem-telemetry.yml@main
     secrets:
       ELASTIC_HOST: ${{ secrets.ELASTIC_HOST }}
       ELASTIC_API_KEY: ${{ secrets.ELASTIC_API_KEY }}
 
   dast:
     name: "DAST Scan"
-    uses: ./.github/workflows/dast.yml
+    uses: Vharse/Devsecops-Automation-Engine/.github/workflows/dast.yml@main
     with:
       target_url: "http://localhost:8080"
       zap_plan_path: ".zap/zap-plan.yaml"
@@ -65,7 +65,7 @@ jobs:
   defectdojo-ingestion:
     needs: [sast, secret-scanning, container-and-sbom, iac-and-opa, scorecard-audit]
     if: always()
-    uses: ./.github/workflows/defectdojo-sync.yml
+    uses: Vharse/Devsecops-Automation-Engine/.github/workflows/defectdojo-sync.yml@main
     with:
       sast_job_needed: true
       container_job_needed: true
