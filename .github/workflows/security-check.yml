@@ -22,7 +22,7 @@ jobs:
       SEMGREP_APP_TOKEN: ${{ secrets.SEMGREP_APP_TOKEN }}
 
   secret-scanning:
-    uses: ./.github/workflows/secret-scanning.yml@main
+    uses: Vharse/Devsecops-Automation-Engine/.github/workflows/secret-scanning.yml@main
 
   container-and-sbom:
     uses: Vharse/Devsecops-Automation-Engine/.github/workflows/container-sbom.yml@main
