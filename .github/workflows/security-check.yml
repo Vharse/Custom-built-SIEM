@@ -1,4 +1,4 @@
-name: Product Security Check
+  name: Product Security Check
 on:
   push:
     branches: [main, dev-updates]
@@ -58,6 +58,8 @@ jobs:
       zap_plan_path: ".zap/zap-plan.yaml"
       dockerfile: "backend/Dockerfile"
       build_context: "."
+      app_env: |
+        JWT_SECRET=${{ secrets.JWT_SECRET || 'ephemeral-ci-dast-secret-key-2026' }}
     secrets:
       DEFECTDOJO_URL: ${{ secrets.DEFECTDOJO_URL }}
       DEFECTDOJO_TOKEN: ${{ secrets.DEFECTDOJO_API_KEY }}
