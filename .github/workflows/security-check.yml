@@ -59,7 +59,7 @@ jobs:
       dockerfile: "backend/Dockerfile"
       build_context: "."
       app_env: |
-        JWT_SECRET=${{ secrets.JWT_SECRET || 'ephemeral-ci-dast-secret-key-2026' }}
+        JWT_SECRET=${{ secrets.JWT_SECRET }}
     secrets:
       DEFECTDOJO_URL: ${{ secrets.DEFECTDOJO_URL }}
       DEFECTDOJO_TOKEN: ${{ secrets.DEFECTDOJO_API_KEY }}
@@ -167,5 +167,3 @@ jobs:
             }')
 
           curl -sS -f -X POST -H "Content-Type: application/json" --data "$PAYLOAD" "$SLACK_WEBHOOK_URL"
-
-
