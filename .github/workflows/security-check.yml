@@ -1,4 +1,4 @@
-  name: Product Security Check
+name: Product Security Check
 on:
   push:
     branches: [main, dev-updates]
