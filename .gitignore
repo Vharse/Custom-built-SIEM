@@ -26,7 +26,6 @@ node_modules/
 .DS_Store
 .bash_history
 
-alembic
 
 internal_ops/js/
 
