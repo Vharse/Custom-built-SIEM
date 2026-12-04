@@ -67,6 +67,7 @@ jobs:
       APP_USER: ${{ secrets.APP_USER }}
       APP_PASSWORD: ${{ secrets.APP_PASSWORD }}
       JWT_SECRET: ${{ secrets.JWT_SECRET }}
+      MANAGEMENT_API_KEY: ${{ secrets.MANAGEMENT_API_KEY }}
   defectdojo-ingestion:
     needs: [sast, secret-scanning, container-and-sbom, iac-and-opa, scorecard-audit]
     if: always()
