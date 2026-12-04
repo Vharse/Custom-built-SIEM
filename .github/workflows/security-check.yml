@@ -61,13 +61,14 @@ jobs:
       build_context: "."
       app_env: |
         LOG_LEVEL=info
-        MANAGEMENT_API_KEY=${{ secrets.MANAGEMENT_API_KEY }}
+
     secrets:
       DEFECTDOJO_URL: ${{ secrets.DEFECTDOJO_URL }}
       DEFECTDOJO_TOKEN: ${{ secrets.DEFECTDOJO_API_KEY }}
       APP_USER: ${{ secrets.APP_USER }}
       APP_PASSWORD: ${{ secrets.APP_PASSWORD }}
       JWT_SECRET: ${{ secrets.JWT_SECRET }}
+      APP_ENV_SECRETS: ${{ secrets.APP_ENV_SECRETS }}
 
   defectdojo-ingestion:
     needs: [sast, secret-scanning, container-and-sbom, iac-and-opa, scorecard-audit]
