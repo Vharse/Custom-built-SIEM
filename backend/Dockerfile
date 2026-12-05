@@ -1,3 +1,4 @@
+
 FROM node:22-bookworm-slim AS frontend-builder
 WORKDIR /siem-tool
 
@@ -47,4 +48,5 @@ ENV PYTHONPATH=/siem-tool:/siem-tool/backend
 RUN useradd -m logix_user && chown -R logix_user:logix_user /siem-tool
 USER logix_user
 
-CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]
+#CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]
+CMD ["sh", "-c", "exec uvicorn app.main:app --host 0.0.0.0 --port ${PORT:-8000}"]
