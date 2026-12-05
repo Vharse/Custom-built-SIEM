@@ -67,7 +67,6 @@ jobs:
       DEFECTDOJO_TOKEN: ${{ secrets.DEFECTDOJO_API_KEY }}
       APP_USER: ${{ secrets.APP_USER }}
       APP_PASSWORD: ${{ secrets.APP_PASSWORD }}
-      JWT_SECRET: ${{ secrets.JWT_SECRET }}
       APP_ENV_SECRETS: ${{ secrets.APP_ENV_SECRETS }}
 
   defectdojo-ingestion:
