@@ -1,0 +1,24 @@
+env:
+contexts:
+- name: siem-tool
+  urls:
+    - http://target-container:8080
+  includePaths:
+    - http://target-container:8080.*
+parameters:
+failOnError: false
+failOnWarning: false
+progressToStdout: true
+jobs:
+- type: spider
+parameters:
+  context: siem-tool
+  url: http://target-container:8080
+- type: passiveScan-wait
+parameters:
+  maxDuration: 5
+- type: report
+parameters:
+  template: traditional-json
+  reportDir: /zap/wrk/zap-results
+  reportFile: zap-report
