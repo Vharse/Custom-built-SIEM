@@ -1,24 +1,63 @@
 env:
-contexts:
-- name: siem-tool
-  urls:
-    - http://target-container:8080
-  includePaths:
-    - http://target-container:8080.*
-parameters:
-failOnError: false
-failOnWarning: false
-progressToStdout: true
+  contexts:
+    - name: siem-tool
+      urls:
+        - http://target-container:8080
+      includePaths:
+        - http://target-container:8080.*
+      excludePaths:
+        - http://target-container:8080/logout.*
+  parameters:
+    failOnError: true
+    failOnWarning: false
+    progressToStdout: true
+
 jobs:
-- type: spider
-parameters:
-  context: siem-tool
-  url: http://target-container:8080
-- type: passiveScan-wait
-parameters:
-  maxDuration: 5
-- type: report
-parameters:
-  template: traditional-json
-  reportDir: /zap/wrk/zap-results
-  reportFile: zap-report
+  - type: passiveScan-config
+    parameters:
+      maxAlertsPerRule: 10
+      scanOnlyInScope: true
+      enableTags: false
+
+  - type: openapi
+    parameters:
+      apiUrl: http://target-container:8080/openapi.json
+      targetUrl: http://target-container:8080
+      context: siem-tool
+
+  - type: spider
+    parameters:
+      context: siem-tool
+      url: http://target-container:8080
+      maxDuration: 2
+      maxDepth: 5
+      maxChildren: 10
+
+  - type: spiderAjax
+    parameters:
+      context: siem-tool
+      url: http://target-container:8080
+      maxDuration: 2
+      maxCrawlDepth: 5
+      numberOfBrowsers: 2
+      browserId: firefox-headless
+
+  - type: passiveScan-wait
+    parameters:
+      maxDuration: 5
+
+  - type: activeScan
+    parameters:
+      context: siem-tool
+      policy: Default Policy
+      maxRuleDurationInMins: 2
+      maxScanDurationInMins: 5
+      threadPerHost: 4
+
+  - type: report
+    parameters:
+      template: traditional-json
+      reportDir: /zap/wrk/zap-results
+      reportFile: zap-report
+      reportTitle: SIEM-Tool DAST Scan Report
+      reportDescription: Automated OWASP ZAP DAST scan against siem-tool container
