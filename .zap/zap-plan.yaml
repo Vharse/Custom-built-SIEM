@@ -2,7 +2,7 @@ env:
   contexts:
     - name: siem-tool
       urls:
-        - http://target-container:8080
+        - http://target-container:8080/frontend/index.html
       includePaths:
         - http://target-container:8080.*
       excludePaths:
