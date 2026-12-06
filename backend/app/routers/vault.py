@@ -24,18 +24,20 @@ CORS_HEADERS = {
 }
 
 
-@router.api_route("/contact", methods=["POST", "OPTIONS"])
+@router.options("/contact", operation_id="vault_contact_options")
+async def options_contact():
+    return Response(
+        status_code=204,
+        headers={
+            **CORS_HEADERS,
+            "Access-Control-Max-Age": "86400",
+        },
+    )
+
+
+@router.post("/contact", operation_id="vault_contact_post")
 @limiter.limit("5/minute")
 async def post_contact(request: Request, db: Session = Depends(get_db)):
-
-    if request.method == "OPTIONS":
-        return Response(
-            status_code=204,
-            headers={
-                **CORS_HEADERS,
-                "Access-Control-Max-Age": "86400",
-            },
-        )
     try:
         raw_data = await request.json()
         inquiry_data = ContactRequest(**raw_data)
