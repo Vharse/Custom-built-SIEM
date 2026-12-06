@@ -1,4 +1,3 @@
-
 if ('scrollRestoration' in history) {
     history.scrollRestoration = 'manual';
 }
@@ -115,6 +114,33 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (closeBtnX) closeBtnX.addEventListener("click", closeReportModal);
     if (closeBtnFooter) closeBtnFooter.addEventListener("click", closeReportModal);
+
+    // --- Added Certification Event Listeners ---
+    const certButtons = document.querySelectorAll(".btn-open-cert");
+    certButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+            const certType = btn.getAttribute("data-cert");
+            if (certType) {
+                openCertModal(certType);
+            }
+        });
+    });
+
+    const closeCertBtn = document.getElementById("btn-close-cert");
+    if (closeCertBtn) closeCertBtn.addEventListener("click", closeCertModal);
+
+    window.addEventListener('click', (event) => {
+        const certModal = document.getElementById('certModal');
+        if (event.target === certModal) {
+            closeCertModal();
+        }
+    });
+
+    window.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') {
+            closeCertModal();
+        }
+    });
 });
 
 function toggleProjectsSection() {
@@ -244,7 +270,7 @@ function renderImageGallery(images = []) {
                 <span class="text-[10px] text-gray-400 font-mono">Image Not Found</span>
                 <span class="text-[9px] text-gray-500 font-mono truncate max-w-[180px]">${src}</span>
             </div>
-            
+
             <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
                 <span class="text-[10px] font-mono bg-emerald-600 text-black px-2.5 py-1 font-bold uppercase rounded-xs shadow">
                     <i class="fa-solid fa-expand mr-1"></i> Expand Proof
@@ -302,9 +328,13 @@ function openReportModal(type) {
     } else if (type === 'devsecops') {
         title.textContent = 'DEVSECOPS CI/CD PIPELINE';
         const devsecopsImages = [
-            'resources/screenshots/devops.png',
-            'resources/screenshots/devops2.png',
-            'resources/screenshots/devops3.png',
+            'resources/screenshots/devsecops_infrastructure.png',
+            'resources/screenshots/devsecops_security_quality.png',
+            'resources/screenshots/devsecops_tools.png',
+            'resources/screenshots/devsecops_structure.png',
+            'resources/screenshots/devsecops_dos_evidence1.png',
+            'resources/screenshots/devsecops_dos_evidence2.png',
+            'resources/screenshots/devsecops_dos_evidence3.png',  
         ];
 
         const galleryHtml = typeof renderImageGallery === 'function' ? renderImageGallery(devsecopsImages) : '';
@@ -393,6 +423,7 @@ document.addEventListener('DOMContentLoaded', function() {
   const modal = document.getElementById('resumeModal');
   const openBtn = document.getElementById('btn-view-cv');
   const closeBtn = document.getElementById('btn-close-resume');
+  const downloadResumeBtn = document.getElementById('btn-download-resume');
 
   if (openBtn && modal) {
     openBtn.addEventListener('click', function() {
@@ -412,6 +443,36 @@ document.addEventListener('DOMContentLoaded', function() {
     closeBtn.addEventListener('click', closeModal);
   }
 
+  if (downloadResumeBtn) {
+    downloadResumeBtn.addEventListener('click', async function(e) {
+      const pdfUrl = downloadResumeBtn.getAttribute('href');
+      const fileName = downloadResumeBtn.getAttribute('download') || 'Oluwafemi_Taiwo_Resume.pdf';
+
+      if (!pdfUrl || window.location.protocol === 'file:') return;
+
+      e.preventDefault();
+      try {
+        const response = await fetch(pdfUrl);
+        if (!response.ok) throw new Error('Network response was not ok');
+        const blob = await response.blob();
+        const blobUrl = URL.createObjectURL(blob);
+
+        const tempLink = document.createElement('a');
+        tempLink.href = blobUrl;
+        tempLink.download = fileName;
+        document.body.appendChild(tempLink);
+        tempLink.click();
+        tempLink.remove();
+
+        setTimeout(function() {
+          URL.revokeObjectURL(blobUrl);
+        }, 1000);
+      } catch (err) {
+        window.open(pdfUrl, '_blank');
+      }
+    });
+  }
+
   window.addEventListener('click', function(event) {
     if (event.target === modal) {
       closeModal();
@@ -424,3 +485,64 @@ document.addEventListener('DOMContentLoaded', function() {
     }
   });
 });
+
+// --- Added Certification Modal Functions & Bindings ---
+function openCertModal(type) {
+    const modal = document.getElementById('certModal');
+    const title = document.getElementById('modal-cert-title');
+    const content = document.getElementById('modal-cert-content');
+
+    if (!modal || !title || !content) return;
+
+    if (type === 'penetration_tester') {
+        title.textContent = 'CERTIFIED PROFESSIONAL PENETRATION TESTER';
+        content.innerHTML = `
+            <div class="flex flex-col items-center justify-center">
+                <div class="w-full h-64 bg-black/60 border border-emerald-500/30 rounded flex items-center justify-center mb-4 overflow-hidden">
+                    <img src="resources/img/SQI_Boot_Camp_Certification.jpg" alt="Penetration Testing Certificate" class="max-h-full object-contain" onerror="this.onerror=null; this.classList.add('hidden'); if(this.nextElementSibling) this.nextElementSibling.classList.remove('hidden');" />
+                    <div class="hidden text-center p-4">
+                        <i class="fa-solid fa-certificate text-emerald-500 text-3xl mb-2"></i>
+                        <p class="text-xs font-mono text-gray-400">Credential Badge: Offensive Application, Network Security and Digital Forensics</p>
+                    </div>
+                </div>
+                <div class="w-full space-y-2 text-xs font-mono">
+                    <p class="text-white font-bold">Verification Details:</p>
+                    <p class="text-gray-400">Issued by HOD(Cybersecuriy) & Provost</p>
+                    <p class="text-emerald-400">[+] Status: Verified Active & Authentic</p>
+                </div>
+            </div>
+        `;
+    } else if (type === 'devsecops') {
+        title.textContent = 'CYBERSECURITY ARCHITECTURE';
+        content.innerHTML = `
+            <div class="flex flex-col items-center justify-center">
+                <div class="w-full h-64 bg-black/60 border border-emerald-500/30 rounded flex items-center justify-center mb-4 overflow-hidden">
+                    <img src="resources/img/ibm_cert.png" alt="Cybersecurity Achitecure Certificate" class="max-h-full object-contain" onerror="this.onerror=null; this.classList.add('hidden'); if(this.nextElementSibling) this.nextElementSibling.classList.remove('hidden');" />
+                    <div class="hidden text-center p-4">
+                        <i class="fa-solid fa-shield-halved text-emerald-500 text-3xl mb-2"></i>
+                        <p class="text-xs font-mono text-gray-400">Credential Badge: Cybersecurity Architecture</p>
+                    </div>
+                </div>
+                <div class="w-full space-y-2 text-xs font-mono">
+                    <p class="text-white font-bold">Verification Details:</p>
+                    <p class="text-gray-400">Issued by Jeff Crume(IBM Distinguisged Engr) & Ramanujam Srinivasan(Chief Architect)</p>
+                    <p class="text-emerald-400">[+] Status: Verified Active & Solid</p>
+                </div>
+            </div>
+        `;
+    }
+
+    modal.classList.remove('hidden');
+    document.body.style.overflow = 'hidden';
+}
+
+function closeCertModal() {
+    const modal = document.getElementById('certModal');
+    if (modal) {
+        modal.classList.add('hidden');
+        document.body.style.overflow = 'auto';
+    }
+}
+
+window.openCertModal = openCertModal;
+window.closeCertModal = closeCertModal;

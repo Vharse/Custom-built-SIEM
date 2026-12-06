@@ -7,13 +7,11 @@ from fastapi import HTTPException, Header, Cookie, status, Request
 from slowapi import Limiter  # type: ignore
 from app.database.config import SessionLocal
 
-JWT_SECRET_KEY: str = str(
-    os.getenv(
-        "JWT_SECRET", "445919a0b5eed61eb8d78213f82997c127f2aa4b70885aa5e60b1e380dc3f4ab"
-    )
-)
+raw_jwt_secret = os.getenv("JWT_SECRET")
+if not raw_jwt_secret:
+    raise RuntimeError("JWT_SECRET environment variable must be set")
+JWT_SECRET_KEY: str = raw_jwt_secret
 JWT_ALGORITHM = "HS256"
-
 
 def get_trusted_client_ip(request: Request) -> str:
     """
