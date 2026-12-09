@@ -393,15 +393,108 @@ if (typeof nextLightboxImage !== "undefined") window.nextLightboxImage = nextLig
 window.openReportModal = openReportModal;
 window.closeReportModal = closeReportModal;
 
+const RESUME_PDF_URL = './resources/img/Oluwafemi_Taiwo_Resume.pdf';
+let resumePdfDoc = null;
+let resumeRendering = false;
+let resumeLastWidth = 0;
+
+async function ensurePdfJsLoaded() {
+    if (window.pdfjsLib) return window.pdfjsLib;
+    const mod = await import('https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.min.mjs');
+    mod.GlobalWorkerOptions.workerSrc =
+        'https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.worker.min.mjs';
+    window.pdfjsLib = mod;
+    return mod;
+}
+
+function renderResumeIframeFallback(container) {
+    container.innerHTML = `
+        <iframe src="${RESUME_PDF_URL}#view=FitH" class="w-full h-[70vh] sm:h-[70vh] rounded border border-white/5 min-h-[400px]" title="Oluwafemi Taiwo Resume">
+            <div class="flex flex-col items-center justify-center h-full text-center text-gray-400 p-6">
+                <p class="mb-2">Your browser doesn't support embedded PDFs.</p>
+                <a href="${RESUME_PDF_URL}" target="_blank" rel="noopener noreferrer"
+                    class="text-emerald-400 underline">Click here to view the PDF</a>
+            </div>
+        </iframe>
+    `;
+}
+
+async function renderAllResumePages(force = false) {
+    const container = document.getElementById('resume-pages-container');
+    const modal = document.getElementById('resumeModal');
+    if (!container || !modal || modal.classList.contains('hidden')) return;
+
+    const targetWidth = Math.max(container.clientWidth - 4, 240);
+    if (!force && resumeLastWidth === targetWidth && container.querySelector('canvas')) {
+        return;
+    }
+    if (resumeRendering) return;
+
+    resumeRendering = true;
+    try {
+        if (!container.querySelector('canvas')) {
+            container.innerHTML = '<div class="py-12 text-center font-mono text-xs text-slate-400">Loading all pages...</div>';
+        }
+
+        const pdfjsLib = await ensurePdfJsLoaded();
+        if (!resumePdfDoc) {
+            resumePdfDoc = await pdfjsLib.getDocument(RESUME_PDF_URL).promise;
+        }
+
+        const fragment = document.createDocumentFragment();
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+        for (let pageNum = 1; pageNum <= resumePdfDoc.numPages; pageNum++) {
+            const page = await resumePdfDoc.getPage(pageNum);
+            const baseViewport = page.getViewport({ scale: 1 });
+            const displayScale = targetWidth / baseViewport.width;
+            const displayViewport = page.getViewport({ scale: displayScale });
+            const renderViewport = page.getViewport({ scale: displayScale * dpr });
+
+            const canvas = document.createElement('canvas');
+            const ctx = canvas.getContext('2d');
+            canvas.width = Math.floor(renderViewport.width);
+            canvas.height = Math.floor(renderViewport.height);
+            canvas.style.width = `${Math.floor(displayViewport.width)}px`;
+            canvas.style.height = `${Math.floor(displayViewport.height)}px`;
+            canvas.className = 'block mx-auto max-w-full h-auto rounded border border-white/10 bg-white shadow';
+
+            fragment.appendChild(canvas);
+            await page.render({ canvasContext: ctx, viewport: renderViewport }).promise;
+        }
+
+        container.innerHTML = '';
+        container.appendChild(fragment);
+        resumeLastWidth = targetWidth;
+    } catch {
+        renderResumeIframeFallback(container);
+    } finally {
+        resumeRendering = false;
+    }
+}
+
+window.renderAllResumePages = renderAllResumePages;
+
+window.addEventListener('resize', () => {
+    const modal = document.getElementById('resumeModal');
+    if (modal && !modal.classList.contains('hidden')) {
+        renderAllResumePages(false);
+    }
+});
 
 function openResumeModal() {
   const modal = document.getElementById('resumeModal');
+  if (!modal) return;
   modal.classList.remove('hidden');
   document.body.style.overflow = 'hidden';
+  requestAnimationFrame(function() {
+    renderAllResumePages(true);
+  });
 }
 
 function closeResumeModal() {
   const modal = document.getElementById('resumeModal');
+  if (!modal) return;
   modal.classList.add('hidden');
   document.body.style.overflow = 'auto';
 }
@@ -427,16 +520,12 @@ document.addEventListener('DOMContentLoaded', function() {
 
   if (openBtn && modal) {
     openBtn.addEventListener('click', function() {
-      modal.classList.remove('hidden');
-      document.body.style.overflow = 'hidden';
+      openResumeModal();
     });
   }
 
   function closeModal() {
-    if (modal) {
-      modal.classList.add('hidden');
-      document.body.style.overflow = 'auto';
-    }
+    closeResumeModal();
   }
 
   if (closeBtn) {
@@ -454,21 +543,23 @@ document.addEventListener('DOMContentLoaded', function() {
       try {
         const response = await fetch(pdfUrl);
         if (!response.ok) throw new Error('Network response was not ok');
-        const blob = await response.blob();
+        const buffer = await response.arrayBuffer();
+        const blob = new Blob([buffer], { type: 'application/octet-stream' });
         const blobUrl = URL.createObjectURL(blob);
 
         const tempLink = document.createElement('a');
         tempLink.href = blobUrl;
         tempLink.download = fileName;
+        tempLink.style.display = 'none';
         document.body.appendChild(tempLink);
         tempLink.click();
         tempLink.remove();
 
         setTimeout(function() {
           URL.revokeObjectURL(blobUrl);
-        }, 1000);
+        }, 2000);
       } catch (err) {
-        window.open(pdfUrl, '_blank');
+        window.open(pdfUrl, '_blank', 'noopener,noreferrer');
       }
     });
   }
