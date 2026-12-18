@@ -637,4 +637,3 @@ function closeCertModal() {
 
 window.openCertModal = openCertModal;
 window.closeCertModal = closeCertModal;
-```[cite: 3]
