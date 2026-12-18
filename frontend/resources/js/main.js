@@ -478,7 +478,7 @@ window.renderAllResumePages = renderAllResumePages;
 window.addEventListener('resize', () => {
     const modal = document.getElementById('resumeModal');
     if (modal && !modal.classList.contains('hidden')) {
-        renderAllResumePages(false);
+        void renderAllResumePages(false);
     }
 });
 
@@ -488,7 +488,7 @@ function openResumeModal() {
   modal.classList.remove('hidden');
   document.body.style.overflow = 'hidden';
   requestAnimationFrame(function() {
-    renderAllResumePages(true);
+    void renderAllResumePages(true);
   });
 }
 
@@ -637,3 +637,4 @@ function closeCertModal() {
 
 window.openCertModal = openCertModal;
 window.closeCertModal = closeCertModal;
+```[cite: 3]
