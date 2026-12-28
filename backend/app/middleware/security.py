@@ -27,7 +27,7 @@ class SecurityHeadersMiddleware(BaseHTTPMiddleware):
             "default-src 'self'; "
             "script-src 'self' https://cdn.tailwindcss.com https://unpkg.com https://kit.fontawesome.com https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; "
             "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; "
-            "connect-src 'self' http://127.0.0.1:8000 http://localhost:8000 https://unpkg.com http://127.0.0.1:7010 http://localhost:7010 https://vharse-portfolio.netlify.app; "
+            "connect-src 'self' http://127.0.0.1:8000 http://localhost:8000 https://unpkg.com http://127.0.0.1:7010 http://localhost:7010 https://vharse-portfolio.netlify.app https://vharse.com; "
             "font-src 'self' https://fonts.gstatic.com https://ka-f.fontawesome.com https://cdnjs.cloudflare.com; "
             "img-src 'self' data: https:; "
             "object-src 'none'; "

@@ -24,7 +24,7 @@ ENV PATH="/siem-tool/backend/.venv/bin:$PATH"
 
 COPY backend/requirements.txt ./backend/
 RUN pip install --upgrade pip && \
-    pip install --no-cache-dir -r backend/requirements.txt
+    pip install --no-cache-dir --timeout=300 --retries 10 -r backend/requirements.txt
 
 FROM python@sha256:2199a62885a12290dc9c5be3ca0681d367576ab7bf037da120e564723292a2f0
 ENV PYTHONDONTWRITEBYTECODE=1
