@@ -11,7 +11,7 @@
   script-src 'self' 'unsafe-hashes' 'sha256-1hohOpRYCImYhxxXFiyAmCHgvgOYPM9YEUqTv4b+imw=' 'sha256-+dPc5YnMb051t6sHcIsBPKsdTXyvJxcVEI5FpXcYA4M=' 'sha256-BkKP2XO6WOEc3kXOiLr2ZoY83hamalKjPY9xBcbXVuw=' https://unpkg.com https://kit.fontawesome.com https://cdnjs.cloudflare.com https://cdn.jsdelivr.net;
   style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com https://cdn.jsdelivr.net;
   font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com;
-  connect-src 'self' http://127.0.0.1:8000 http://localhost:8000 http://127.0.0.1:7010 http://localhost:7010 https://vharse-portfolio.netlify.app;
+  connect-src 'self' http://127.0.0.1:8000 http://localhost:8000 http://127.0.0.1:7010 http://localhost:7010 https://vharse-portfolio.netlify.app https://vharse.com;
   img-src 'self' data: https:;
   object-src 'none'; 
   base-uri 'self';
@@ -35,14 +35,14 @@
     href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22></text></svg>">
   <script src="https://unpkg.com/lucide@latest" defer></script>
 
-  <title>Vharse | CyberSecurity</title>
+  <title>Vharse | Portfolio</title>
 </head>
 
 <body>
   <!-- Navbar -->
   <nav
-    class="fixed w-full z-20 top-0 start-0 bg-[#0f0f0f]/90 backdrop-blur-md border-b border-emerald-500/10 transition-all duration-300 ease-in-out px-4 py-2 md:px-8 md:py-4 lg:py-4">
-    <div class="max-w-screen-xl flex flex-wrap items-center justify-between mx-auto py-0">
+    class="fixed w-full z-20 top-0 start-0 bg-[#0f0f0f]/90 backdrop-blur-md border-b border-emerald-500/10 transition-all duration-300 ease-in-out px-4 py-2">
+    <div class="max-w-screen-xl flex flex-wrap items-center justify-between mx-auto lg:py-4">
 
       <!-- Brand Logo -->
       <a href="#home" class="flex items-center space-x-3 rtl:space-x-reverse">
@@ -53,7 +53,7 @@
 
       <!-- Menu Toggle Button -->
       <button data-collapse-toggle="navbar-default" type="button" id="menu-btn"
-	  class="inline-flex items-center justify-center p-2 w-10 h-10 text-emerald-500 rounded-lg md:hidden hover:bg-emerald-500/10 focus:outline-none focus:ring-2 focus:ring-emerald-500/30 transition-colors"
+	  class="inline-flex items-center justify-center p-2 w-10 h-10 text-emerald-500 rounded-lg lg:hidden hover:bg-emerald-500/10 focus:outline-none focus:ring-2 focus:ring-emerald-500/30 transition-colors"
 	  aria-controls="navbar-default" aria-expanded="false">
 	  <span class="sr-only">Open main menu</span>
 	  <svg class="w-6 h-6" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
@@ -62,32 +62,32 @@
 	</button>
 
       <!-- Navigation Links Container -->
-      <div class="hidden w-full md:block md:w-auto transition-all duration-300 ease-in-out" id="navbar-default">
+      <div class="hidden w-full lg:block lg:w-auto transition-all duration-300 ease-in-out" id="navbar-default">
         <ul
-          class="font-medium text-[14px] flex flex-col p-4 md:p-0 mt-4 rounded-xl border border-emerald-500/10 bg-[#141414] md:flex-row md:space-x-8 rtl:space-x-reverse md:mt-0 md:border-0 md:bg-transparent">
+          class="font-medium text-[14px] flex flex-col p-4 lg:p-0 mt-4 rounded-xl border border-emerald-500/10 bg-[#141414] lg:flex-row md:space-x-8 rtl:space-x-reverse lg:mt-0 lg:border-0 lg:bg-transparent">
           <li>
             <a href="#home"
-              class="block py-2 px-3 text-emerald-500 font-semibold rounded hover:bg-emerald-500/10 md:hover:bg-transparent md:border-0 md:hover:text-emerald-400 md:p-0 transition-colors"
+              class="block py-2 px-3 text-emerald-500 font-semibold rounded hover:bg-emerald-500/10 md:hover:bg-transparent md:border-0 md:hover:text-emerald-400 md:py-1 transition-colors"
               aria-current="page">Home</a>
           </li>
           <li>
             <a href="#about"
-              class="block py-2 px-3 text-gray-300 hover:text-emerald-500 rounded hover:bg-emerald-500/10 md:hover:bg-transparent md:border-0 md:hover:text-emerald-400 md:p-0 transition-colors">About</a>
+              class="block py-2 px-3 text-gray-300 hover:text-emerald-500 rounded hover:bg-emerald-500/10 md:hover:bg-transparent md:border-0 md:hover:text-emerald-400 md:py-1 transition-colors">About</a>
           </li>
 
           <li>
             <a href="#skills"
-              class="block py-2 px-3 text-gray-300 hover:text-emerald-500 rounded hover:bg-emerald-500/10 md:hover:bg-transparent md:border-0 md:hover:text-emerald-400 md:p-0 transition-colors">Skills</a>
+              class="block py-2 px-3 text-gray-300 hover:text-emerald-500 rounded hover:bg-emerald-500/10 md:hover:bg-transparent md:border-0 md:hover:text-emerald-400 md:py-1 transition-colors">Skills</a>
           </li>
  
 	  <li>
             <a href="#expertise"
-	       class="block py-2 px-3 text-gray-300 hover:text-emerald-500 rounded hover:bg-emerald-500/10 md:hover:bg-transparent md:border-0 md:hover:text-emerald-400 md:p-0 transition-colors">Expertise</a>
+	       class="block py-2 px-3 text-gray-300 hover:text-emerald-500 rounded hover:bg-emerald-500/10 md:hover:bg-transparent md:border-0 md:hover:text-emerald-400 md:py-1 transition-colors">Expertise</a>
 	  </li>
 	  
           <li> 
             <a href="#contact"
-              class="block py-2 px-3 text-gray-300 hover:text-emerald-500 rounded hover:bg-emerald-500/10 md:hover:bg-transparent md:border-0 md:hover:text-emerald-400 md:p-0 transition-colors">Contact</a>
+              class="block py-2 px-3 text-gray-300 hover:text-emerald-500 rounded hover:bg-emerald-500/10 md:hover:bg-transparent md:border-0 md:hover:text-emerald-400 md:py-1 transition-colors">Contact</a>
           </li>
         </ul>
       </div>
@@ -124,21 +124,22 @@
 
             <ul class="space-y-1 text-white/90 text-sm font-medium text-center grid grid-cols-2 gap-1 sm:grid-cols-3 md:grid-cols-4 lg:block">
 
-              <li class="lg:text-start">
+              <li class="lg:text-start border-l border-r lg:border-0">
                 DevSecOps Engineer
               </li>
 
-              <li class="lg:text-start">
+              <li class="lg:text-start border-r lg:border-0">
                 Penetration Testing
               </li>
 
-              <li class="lg:text-start">
+              <li class="lg:text-start border-r border-l lg:border-0">
                 AI Security Engineer
               </li>
 
-	      <li class="lg:text-start">
-		Product Security
-	      </li>
+	      <li class="lg:text-start border-r lg:border-0">
+                Product Security
+              </li>
+
             </ul>
           </div>
         </div>
