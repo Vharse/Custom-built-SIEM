@@ -1,4 +1,3 @@
 [build]
-  base = "frontend"
   publish = "."
   function = "netlify/functions"
