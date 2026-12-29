@@ -122,7 +122,7 @@ async def slowapi_rate_limit_exception_handler(
                 identity="SYSTEM_RATE_LIMITER",
                 endpoint=request.url.path,
                 payload=f"IP exceeded allowed threshold rate constraints. Enforced cooldown: {escalated_seconds}s.",
-                action=f"🚨 SECURITY ALERT: Bruteforce Attempt - Lockout Active.",
+                action=f"🚨 SECURITY ALERT: BRUTE-FORCE ATTEMPT - Lockout Active.",
                 ip_address=client_ip,
                 status="ALERT",
             )
@@ -140,7 +140,7 @@ async def slowapi_rate_limit_exception_handler(
 
     uvicorn_logger = logging.getLogger("uvicorn")
     uvicorn_logger.warning(
-        f"🚨 SECURITY ALERT: Bruteforce Attempt - Lockout Active. IP: {client_ip} has failed {fail_count} times. Remaining: {escalated_seconds}s"
+        f"🚨 SECURITY ALERT: BRUTE-FORCE ATTEMPT - Lockout Active. IP: {client_ip} has failed {fail_count} times. Remaining: {escalated_seconds}s"
     )
 
     return JSONResponse(
