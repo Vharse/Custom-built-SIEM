@@ -1,6 +1,7 @@
 import os
 import hmac
-from jwt import jwt, exceptions
+import jwt
+from jwt import exceptions
 import asyncio
 from threading import Lock
 from fastapi import HTTPException, Header, Cookie, status, Request
@@ -108,7 +109,7 @@ async def verify_vharse_vault_access(
             status_code=status.HTTP_401_UNAUTHORIZED,
             detail="SECURITY_INTEGRITY_FAILURE: Expired Session Context",
         )
-    except exceptions.JWTError:
+    except exceptions.PyJWTError:
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
             detail="SECURITY_INTEGRITY_FAILURE: Invalid Session Context",
