@@ -8,7 +8,7 @@ from dotenv import load_dotenv
 from fastapi import HTTPException, Request, status
 from sqlalchemy.orm import Session
 from app.models.audit import AuditLog
-from jose import jwt, exceptions
+from jwt import jwt, exceptions
 
 load_dotenv()
 

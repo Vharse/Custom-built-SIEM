@@ -1,6 +1,6 @@
 
 FROM node:22-bookworm-slim AS frontend-builder
-WORKDIR /siem-tool
+WORKDIR /vharse-platform
 
 COPY package*.json ./
 RUN npm ci
@@ -12,15 +12,15 @@ RUN npx tailwindcss -i ./frontend/resources/css/input.css -o ./frontend/resource
 FROM python@sha256:2199a62885a12290dc9c5be3ca0681d367576ab7bf037da120e564723292a2f0 AS backend-builder
 ENV PYTHONDONTWRITEBYTECODE=1
 ENV PYTHONUNBUFFERED=1
-WORKDIR /siem-tool
+WORKDIR /vharse-platform
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
     gcc \
     python3-dev \
     && rm -rf /var/lib/apt/lists/*
 
-RUN python -m venv /siem-tool/backend/.venv
-ENV PATH="/siem-tool/backend/.venv/bin:$PATH"
+RUN python -m venv /vharse-platform/backend/.venv
+ENV PATH="/vharse-platform/backend/.venv/bin:$PATH"
 
 COPY backend/requirements.txt ./backend/
 RUN pip install --upgrade pip && \
@@ -29,24 +29,24 @@ RUN pip install --upgrade pip && \
 FROM python@sha256:2199a62885a12290dc9c5be3ca0681d367576ab7bf037da120e564723292a2f0
 ENV PYTHONDONTWRITEBYTECODE=1
 ENV PYTHONUNBUFFERED=1
-WORKDIR /siem-tool/backend
+WORKDIR /vharse-platform/backend
 
-COPY --from=backend-builder /siem-tool/backend/.venv /siem-tool/backend/.venv
+COPY --from=backend-builder /vharse-platform/backend/.venv /vharse-platform/backend/.venv
 
-COPY backend/ /siem-tool/backend/
+COPY backend/ /vharse-platform/backend/
 
-COPY alembic/ /siem-tool/alembic/
-COPY alembic.ini* /siem-tool/
+COPY alembic/ /vharse-platform/alembic/
+COPY alembic.ini* /vharse-platform/
 
-COPY --from=frontend-builder /siem-tool/frontend/ /siem-tool/frontend/
+COPY --from=frontend-builder /vharse-platform/frontend/ /vharse-platform/frontend/
 
-RUN mkdir -p /siem-tool/backend/frontend
+RUN mkdir -p /vharse-platform/backend/frontend
 
-ENV PATH="/siem-tool/backend/.venv/bin:$PATH"
-ENV PYTHONPATH=/siem-tool:/siem-tool/backend
+ENV PATH="/vharse-platform/backend/.venv/bin:$PATH"
+ENV PYTHONPATH=/vharse-platform:/vharse-platform/backend
 
-RUN useradd -m logix_user && chown -R logix_user:logix_user /siem-tool
-USER logix_user
+RUN useradd -m vharse_user && chown -R vharse_user:vharse_user /vharse-platform
+USER vharse_user
 
 #CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]
 CMD ["sh", "-c", "exec uvicorn app.main:app --host 0.0.0.0 --port ${PORT:-8000}"]

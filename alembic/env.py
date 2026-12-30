@@ -36,7 +36,7 @@ def run_migrations_offline() -> None:
 def run_migrations_online() -> None:
     # Use the URL from your environment if .ini is empty
     connectable = create_engine(
-        os.getenv("DATABASE_URL", "sqlite:///./siem-tool.db"),
+        os.getenv("DATABASE_URL", "sqlite:///./vharse-platform.db"),
         poolclass=pool.NullPool,
     )
     with connectable.connect() as connection:

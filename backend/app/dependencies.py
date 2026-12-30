@@ -1,6 +1,6 @@
 import os
 import hmac
-from jose import jwt, exceptions
+from jwt import jwt, exceptions
 import asyncio
 from threading import Lock
 from fastapi import HTTPException, Header, Cookie, status, Request
@@ -65,7 +65,7 @@ def get_db():
         db.close()
 
 
-async def verify_logix_vault_access(
+async def verify_vharse_vault_access(
     request: Request,
     admin_token: str = Cookie(None, alias="admin_token"),
     csrf_token: str = Cookie(None, alias="csrf_token"),

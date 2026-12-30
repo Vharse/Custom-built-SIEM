@@ -31,10 +31,10 @@ async def lifespan(app: FastAPI):
 ENVIRONMENT = os.getenv("ENVIRONMENT", "development")
 
 if ENVIRONMENT == "production":
-    app = FastAPI(title="SIEM-TOOL", docs_url=None, redoc_url=None, lifespan=lifespan)
+    app = FastAPI(title="VHARSE-PLATFORM", docs_url=None, redoc_url=None, lifespan=lifespan)
 else:
     app = FastAPI(
-        title="SIEM-TOOL", docs_url="/docs", redoc_url="/redoc", lifespan=lifespan
+        title="VHARSE-PLATFORM", docs_url="/docs", redoc_url="/redoc", lifespan=lifespan
     )
 
 
@@ -182,5 +182,5 @@ frontend_dir = os.path.join(base_dir, "frontend")
 if not os.path.exists(frontend_dir):
     os.makedirs(frontend_dir, exist_ok=True)
 
-# app.mount("/frontend", StaticFiles(directory="/siem-tool/frontend"), name="frontend")
+# app.mount("/frontend", StaticFiles(directory="/vharse-platform/frontend"), name="frontend")
 app.mount("/frontend", StaticFiles(directory=frontend_dir), name="frontend")
