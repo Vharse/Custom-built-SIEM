@@ -2,7 +2,7 @@
     if (window.Security) return;
 
     const BASE_URL = "/api";
-    const LOGIN_ROUTE = "/internal_ops/login.html";
+    const LOGIN_ROUTE = "/frontend/internal_ops/login.html";
 
     const Security = {
         sanitizeText: (inputString) => {
