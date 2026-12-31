@@ -142,3 +142,35 @@ html {
   scroll-behavior: smooth;
 }
 
+.logo-bg {
+  position: relative;
+  overflow: hidden;
+}
+
+
+/* Logo Background Display */
+@layer components {
+  #static-logo-bg {
+    position: fixed;
+    inset: 0;
+    background-image: url("../img/vharse_logo.jpeg");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 320px;
+    opacity: 0;
+    pointer-events: none;
+    z-index: 0;
+    mix-blend-mode: lighten;
+    transition: opacity 0.6s ease-in-out;
+  }
+
+  #static-logo-bg.is-visible {
+    opacity: 0.05; /* adjust to taste (0.06 - 0.16) */
+  }
+
+  /* Ensure sections sit above the fixed logo */
+  section {
+    position: relative;
+    z-index: 1;
+  }
+}

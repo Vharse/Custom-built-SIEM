@@ -39,7 +39,9 @@
 </head>
 
 <body>
-  <!-- Navbar -->
+  <div id="static-logo-bg" aria-hidden="true"></div>
+
+  <!--Navbar -->
   <nav
     class="fixed w-full z-20 top-0 start-0 bg-[#0f0f0f]/90 backdrop-blur-md border-b border-emerald-500/10 transition-all duration-300 ease-in-out px-6 py-2">
     <div class="max-w-screen-xl flex flex-wrap items-center justify-between mx-auto lg:py-4">
@@ -94,7 +96,7 @@
   </nav>
 
   <!-- Hero Section -->
-  <section class="reveal flex items-center justify-center px-8 mt-14 overflow-hidden scroll-mt-18" id="home">
+  <section class="reveal flex items-center justify-center px-8 mt-14 overflow-hidden scroll-mt-18 bg-[#0f0f0f]" id="home">
     <div class="max-w-7xl mx-auto w-full grid gap-10 items-center py-14 md:grid-cols-1 lg:grid-cols-2">
       <div class="space-y-4 z-10 order-2 lg:order-1">
         <div class="space-y-1 text-center">
@@ -391,7 +393,7 @@
   </div>
 
   <!-- About -->
-  <section id="about" class="reveal py-15 px-8 bg-[#0f0f0f] border-t border-emerald-500/30 scroll-mt-13">
+  <section id="about" data-logo-bg class="reveal py-15 px-8 bg-transparent border-t border-emerald-500/30 scroll-mt-13">
     <div class="max-w-6xl mx-auto text-center space-y-4 mt-10 mb-10">
 
       <div class="max-w-7xl mx-auto text-center items-center justify-center">
@@ -415,7 +417,7 @@
 
 
   <!-- Skills -->
-  <section id="skills" class="reveal py-20 w-full bg-[#0f0f0f] border-t border-emerald-500/30 scroll-mt-13">
+  <section id="skills" class="reveal py-20 w-full bg-transparent border-t border-emerald-500/30 scroll-mt-13">
     <div class="max-w-7xl mx-auto text-center items-center justify-center mb-8 items-center">
       <h2 class="text-xs mono text-emerald-500 font-bold uppercase tracking-[0.5em] mb-2">
         <i data-lucide="code-2" class="inline-block w-3 h-3 mb-1 mr-2 text-emerald"></i>02_Stack_Analysis
@@ -490,7 +492,7 @@
   </section>
 
   <!-- Certified Lab Archievements -->
-  <section class="reveal py-20 border-t border-emerald-500/30" id="achievements">
+  <section data-logo-bg class="glass reveal py-20 bg-[#0a0a0a] border-t bg- border-emerald-500/30" id="achievements">
     <div class="max-w-7xl mx-auto text-center items-center justify-center items-center">
       <h2 class="text-xs mono text-emerald-500 font-bold uppercase tracking-[0.5em] mb-4">
         <i data-lucide="award" class="inline-block w-3 h-3 mb-1 mr-2 text-emerald"></i>03_Practical Labs
@@ -523,7 +525,7 @@
   </section>
 
   <!-- Security Stack -->
-  <section id="arsenal" class="reveal py-20 px-8 bg-[#0a0a0a] border-t border-emerald-500/30">
+  <section id="arsenal" data-logo-bg class="reveal py-20 px-8 border-t border-emerald-500/30">
     <div class="max-w-7xl mx-auto">
       <div class="max-w-7xl mx-auto text-center mb-16">
         <h2 class="text-xs mono text-emerald-500 font-bold uppercase tracking-[0.5em] mb-1">
@@ -535,7 +537,7 @@
       <div class="grid grid-cols-1 md:grid-cols-1 lg:grid-cols-2 gap-8">
 
         <div
-          class="glass cyber-border border border-white/5 hover:border-red-500/30 p-6 rounded-xl transition-all group"
+          class="glass cyber-border bg-[#0f0f0f] border border-white/5 hover:border-red-500/30 p-6 rounded-xl transition-all group"
           style="box-shadow: 0 0 50px rgba(239, 68, 68, 0.05)">
           <div class="flex items-center gap-4 mb-8 border-b border-red-500/10 pb-4">
             <i data-lucide="zap" class="text-red-500 w-6 h-6"></i>
@@ -586,7 +588,7 @@
         </div>
 
         <div
-          class="glass cyber-border border border-white/5 hover:border-emerald-500/30 p-6 rounded-xl transition-all group"
+          class="glass cyber-border bg-[#0f0f0f] border border-white/5 hover:border-emerald-500/30 p-6 rounded-xl transition-all group"
           style="box-shadow: 0 0 50px rgba(16, 185, 129, 0.05)">
           <div class="flex items-center gap-4 mb-8 border-b border-emerald-500/10 pb-4">
             <i data-lucide="shield-check" class="text-emerald-500 w-6 h-6"></i>
@@ -655,7 +657,7 @@
 
 
   <!-- Expertise -->
-  <section id="expertise" class="reveal py-18 px-8 bg-[#060606] border-t border-emerald-500/30 scroll-mt-13">
+  <section id="expertise" data-logo-bg  class="glass reveal py-18 px-8 border-t border-emerald-500/30 scroll-mt-13">
     <div class="max-w-7xl mx-auto">
       <div class="text-center mb-15">
         <h2 class="text-xs mono text-emerald-500 font-bold uppercase tracking-[0.5em] mb-1">
@@ -730,7 +732,7 @@
 
         <!-- Card 4: AI/LLM Security -->
         <div
-          class="glass-card p-6 rounded-xl border border-white/5 bg-slate-900/40 hover:border-emerald-500/30 transition-all">
+          class="glass glass-card p-6 rounded-xl border border-white/5 bg-slate-900/40 hover:border-emerald-500/30 transition-all">
           <i data-lucide="globe-lock" class="w-10 h-10 text-emerald-500 mb-4"></i>
           <h3 class="text-xl font-bold text-white mb-4">AI / LLM Security</h3>
           <ul class="space-y-2 text-gray-400 text-md leading-relaxed">
@@ -749,7 +751,7 @@
   </section>
 
   <!-- Certifications Section -->
-  <section id="certifications" class="py-20 bg-[#0f0f0f] border-t border-emerald-500/30">
+  <section id="certifications" data-logo-bg class="py-20 border-t border-emerald-500/30">
    <div class="max-w-7xl mx-auto px-8">
     <div class="max-w-7xl mx-auto text-center items-center justify-center items-center">
       <h2 class="text-xs mono text-emerald-500 font-bold uppercase tracking-[0.5em] mb-2">
@@ -766,7 +768,7 @@
     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
       
       <!-- Cert Card 1 -->
-      <div class="bg-slate-900 border border-emerald-500/20 rounded-xl p-5 flex flex-col justify-between hover:border-emerald-500/50 transition-all reveal">
+      <div class="glass bg-slate-900 border border-emerald-500/20 rounded-xl p-5 flex flex-col justify-between hover:border-emerald-500/50 transition-all reveal">
         <div>
           <div class="flex items-center justify-between mb-3">
             <span class="text-xs font-mono text-emerald-400 bg-emerald-500/10 px-2.5 py-1 rounded">Offensive Security</span>
@@ -784,7 +786,7 @@
       </div>
 
       <!-- Cert Card 2 -->
-      <div class="bg-slate-900 border border-emerald-500/20 rounded-xl p-5 flex flex-col justify-between hover:border-emerald-500/50 transition-all reveal">
+      <div class="glass bg-slate-900 border border-emerald-500/20 rounded-xl p-5 flex flex-col justify-between hover:border-emerald-500/50 transition-all reveal">
         <div>
           <div class="flex items-center justify-between mb-3">
             <span class="text-xs font-mono text-emerald-400 bg-emerald-500/10 px-2.5 py-1 rounded">Cybersecurity Architecture</span>
@@ -821,7 +823,7 @@
   </div>
 
   <!-- Contact Section -->
-  <section id="contact" class="reveal py-20 px-8 border-t border-emerald-500/30 scroll-mt-13">
+  <section id="contact" data-logo-bg class="reveal py-20 px-8 border-t border-emerald-500/30 scroll-mt-13">
     <div class="max-w-3xl mx-auto text-center">
       <h2 class="text-xs mono text-emerald-500 font-bold uppercase tracking-[0.5em] mb-1">
         <i data-lucide="send" class="inline-block w-3 h-3 mb-1 mr-2 text-emerald"></i>06_Connection
@@ -832,17 +834,17 @@
 
       <form id="auditForm" class="grid grid-cols-1 md:grid-cols-2 gap-6 text-left">
         <div class="space-y-2">
-          <label for="Indentity" class="mono text-[12px] text-gray-500 uppercase">Identity</label>
+          <label for="Indentity" class="mono text-[12px] text-gray-300 uppercase">Identity</label>
           <input type="text" id="userName" placeholder="Full Name" required
             class="w-full p-4 text-white rounded-lg bg-white/5 border border-white/10 focus:border-emerald-500 outline-none" />
         </div>
         <div class="space-y-2">
-          <label for="Endpoint" class="mono text-[12px] text-gray-500 uppercase">Endpoint</label>
+          <label for="Endpoint" class="mono text-[12px] text-gray-300 uppercase">Endpoint</label>
           <input type="email" id="userEmail" placeholder="Email Address" required
             class="w-full p-4 text-white rounded-lg bg-white/5 border border-white/10 focus:border-emerald-500 outline-none" />
         </div>
         <div class="md:col-span-2 space-y-2">
-          <label for="Message_Payload" class="mono text-[12px] text-gray-500 uppercase">Message_Payload</label>
+          <label for="Message_Payload" class="mono text-[12px] text-gray-300 uppercase">Message_Payload</label>
           <textarea id="userMessage" rows="5" placeholder="Project details or audit request..." required
             class="w-full p-4 text-white rounded-lg bg-white/5 border border-white/10 focus:border-emerald-500 outline-none"></textarea>
         </div>

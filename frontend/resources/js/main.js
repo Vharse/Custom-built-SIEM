@@ -646,3 +646,26 @@ function closeCertModal() {
 
 window.openCertModal = openCertModal;
 window.closeCertModal = closeCertModal;
+
+// Logo Background Sticky wrapper
+const staticLogoBg = document.getElementById('static-logo-bg');
+const logoSections = document.querySelectorAll('section[data-logo-bg]');
+const activeLogoSections = new Set();
+
+if (staticLogoBg && logoSections.length > 0) {
+    const logoObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+                activeLogoSections.add(entry.target);
+            } else {
+                activeLogoSections.delete(entry.target);
+            }
+        });
+        staticLogoBg.classList.toggle('is-visible', activeLogoSections.size > 0);
+    }, {
+        rootMargin: '-35% 0px -35% 0px',
+        threshold: 0
+    });
+
+    logoSections.forEach((section) => logoObserver.observe(section));
+}
