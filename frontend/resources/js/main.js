@@ -334,7 +334,8 @@ function openReportModal(type) {
             'resources/screenshots/devsecops_structure.png',
             'resources/screenshots/devsecops_dos_evidence1.png',
             'resources/screenshots/devsecops_dos_evidence2.png',
-            'resources/screenshots/devsecops_dos_evidence3.png',  
+            'resources/screenshots/devsecops_dos_evidence3.png',
+	    'resources/screenshots/devsecops_deploy_log.png',
         ];
 
         const galleryHtml = typeof renderImageGallery === 'function' ? renderImageGallery(devsecopsImages) : '';
@@ -357,6 +358,14 @@ function openReportModal(type) {
         const accessImages = [
             './resources/screenshots/access-control1.png',
             './resources/screenshots/access-control2.png',
+	    './resources/screenshots/zt_api_gateway_dept_claim.png',
+	    './resources/screenshots/zt_api_gateway_jti_claim.png',
+	    './resources/screenshots/zt_api_gateway_tentant_resources.png',
+	    './resources/screenshots/zt_api_gateway_tentant_identifier.png',
+	    './resources/screenshots/zt_api_gateway_success.png',
+	    './resources/screenshots/zt_api_gateway_ratelimit.png',
+	    './resources/screenshots/zt_api_gateway_redis_tracking.png',
+
         ];
 
         const galleryHtml = typeof renderImageGallery === 'function' ? renderImageGallery(accessImages) : '';
