@@ -29,7 +29,7 @@ document.addEventListener('DOMContentLoaded', () => {
             loginBtn.innerHTML = `TERMINAL_LOCKED (<span id="countdown-clock">${remainingSeconds}</span>s)`;
             if (remainingSeconds <= 0) {
                 clearInterval(ticker);
-                window.location.replace('/internal_ops/login.html');
+                window.location.replace('frontend/internal_ops/login.html');
             }
         };
 
@@ -64,7 +64,7 @@ document.addEventListener('DOMContentLoaded', () => {
             });
 
             if (response.ok) {
-                window.location.replace('/internal_ops/dashboard.html');
+                window.location.replace('/frontend/internal_ops/dashboard.html');
             }
             else if (response.status === 423 || response.status === 429) {
                 const data = await response.json().catch(() => ({}));
@@ -73,7 +73,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 window.location.replace(`/internal_ops/login.html?expires=${targetTimestamp}`);
             }
             else {
-                window.location.replace('/internal_ops/login.html?error=true');
+                window.location.replace('frontend/internal_ops/login.html?error=true');
             }
         } catch (err) {
             console.error("🚨 SYSTEM_OFFLINE: Handshake aborted.");
