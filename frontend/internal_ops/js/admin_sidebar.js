@@ -16,7 +16,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         if (logoutBtn) {
             logoutBtn.onclick = (e) => {
                 e.preventDefault();
-                console.log("🔒 LOGIX_AUTH: Handing over to master session termination sequence...");
+                console.log("🔒 VHARSE_AUTH: Handing over to master session termination sequence...");
                 if (window.Security && typeof window.Security.logout === 'function') {
                     window.Security.logout();
                 } else {

@@ -13,7 +13,7 @@ from app.dependencies import get_db
 from app.utils.security import verify_admin
 from app.models.audit import AuditLog
 from app.models.vault import Inquiry
-from app.dependencies import verify_logix_vault_access
+from app.dependencies import verify_vharse_vault_access
 from fastapi.templating import Jinja2Templates
 
 templates = Jinja2Templates(directory="templates")
@@ -120,7 +120,7 @@ async def delete_inquiry(
     item_id: int,
     request: Request,
     db: Session = Depends(get_db),
-    authorized: bool = Depends(verify_logix_vault_access),
+    authorized: bool = Depends(verify_vharse_vault_access),
 ):
     client_ip = request.client.host if request.client else "127.0.0.1"
     target = db.query(Inquiry).filter(Inquiry.id == item_id).first()
@@ -263,7 +263,7 @@ async def mark_inquiry_as_read(
     payload: InquiryReadRequest,
     request: Request,
     db: Session = Depends(get_db),
-    authorized: bool = Depends(verify_logix_vault_access),
+    authorized: bool = Depends(verify_vharse_vault_access),
 ):
     client_ip = request.client.host if request.client else "127.0.0.1"
     target = db.query(Inquiry).filter(Inquiry.id == payload.inquiry_id).first()
@@ -304,7 +304,7 @@ async def drop_inquiry_node(
     payload: InquiryDropRequest,
     request: Request,
     db: Session = Depends(get_db),
-    authorized: bool = Depends(verify_logix_vault_access),
+    authorized: bool = Depends(verify_vharse_vault_access),
 ):
     client_ip = request.client.host if request.client else "127.0.0.1"
 
@@ -409,7 +409,7 @@ async def get_audit_trail(
 async def unblock_ip(
     ip_address: str,
     db: Session = Depends(get_db),
-    authorized: bool = Depends(verify_logix_vault_access),
+    authorized: bool = Depends(verify_vharse_vault_access),
 ):
     try:
         ipaddress.ip_address(ip_address)

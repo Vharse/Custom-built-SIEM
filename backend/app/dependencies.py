@@ -1,6 +1,7 @@
 import os
 import hmac
-from jose import jwt, exceptions
+import jwt
+from jwt import exceptions
 import asyncio
 from threading import Lock
 from fastapi import HTTPException, Header, Cookie, status, Request
@@ -65,7 +66,7 @@ def get_db():
         db.close()
 
 
-async def verify_logix_vault_access(
+async def verify_vharse_vault_access(
     request: Request,
     admin_token: str = Cookie(None, alias="admin_token"),
     csrf_token: str = Cookie(None, alias="csrf_token"),
@@ -108,7 +109,7 @@ async def verify_logix_vault_access(
             status_code=status.HTTP_401_UNAUTHORIZED,
             detail="SECURITY_INTEGRITY_FAILURE: Expired Session Context",
         )
-    except exceptions.JWTError:
+    except exceptions.PyJWTError:
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
             detail="SECURITY_INTEGRITY_FAILURE: Invalid Session Context",

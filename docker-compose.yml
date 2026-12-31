@@ -10,13 +10,13 @@ services:
     security_opt:
       - no-new-privileges:true
     volumes:
-      # - ./frontend:/siem-tool/backend/frontend
-      - ./backend/logs:/siem-tool/backend/logs:rw
-      - ./backend/db_data:/siem-tool/backend/db_data:rw
+      # - ./frontend:/vharse-platform/backend/frontend
+      - ./backend/logs:/vharse-platform/backend/logs:rw
+      - ./backend/db_data:/vharse-platform/backend/db_data:rw
       - /var/run/fail2ban/fail2ban.sock:/var/run/fail2ban/fail2ban.sock:rw
     environment:
-      - PYTHONPATH=/siem-tool:/siem-tool/backend
-      - DATABASE_URL=sqlite:////siem-tool/backend/db_data/siem-tool.db
+      - PYTHONPATH=/vharse-platform:/vharse-platform/backend
+      - DATABASE_URL=sqlite:////vharse-platform/backend/db_data/vharse-platform.db
       - ADMIN_USERNAME=${ADMIN_USERNAME}
       - ADMIN_PASSWORD=${ADMIN_PASSWORD}
       - JWT_SECRET=${JWT_SECRET}

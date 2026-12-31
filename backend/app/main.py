@@ -31,10 +31,10 @@ async def lifespan(app: FastAPI):
 ENVIRONMENT = os.getenv("ENVIRONMENT", "development")
 
 if ENVIRONMENT == "production":
-    app = FastAPI(title="SIEM-TOOL", docs_url=None, redoc_url=None, lifespan=lifespan)
+    app = FastAPI(title="VHARSE-PLATFORM", docs_url=None, redoc_url=None, lifespan=lifespan)
 else:
     app = FastAPI(
-        title="SIEM-TOOL", docs_url="/docs", redoc_url="/redoc", lifespan=lifespan
+        title="VHARSE-PLATFORM", docs_url="/docs", redoc_url="/redoc", lifespan=lifespan
     )
 
 
@@ -122,7 +122,7 @@ async def slowapi_rate_limit_exception_handler(
                 identity="SYSTEM_RATE_LIMITER",
                 endpoint=request.url.path,
                 payload=f"IP exceeded allowed threshold rate constraints. Enforced cooldown: {escalated_seconds}s.",
-                action=f"🚨 SECURITY ALERT: Bruteforce Attempt - Lockout Active.",
+                action=f"🚨 SECURITY ALERT: BRUTE-FORCE ATTEMPT - Lockout Active.",
                 ip_address=client_ip,
                 status="ALERT",
             )
@@ -140,7 +140,7 @@ async def slowapi_rate_limit_exception_handler(
 
     uvicorn_logger = logging.getLogger("uvicorn")
     uvicorn_logger.warning(
-        f"🚨 SECURITY ALERT: Bruteforce Attempt - Lockout Active. IP: {client_ip} has failed {fail_count} times. Remaining: {escalated_seconds}s"
+        f"🚨 SECURITY ALERT: BRUTE-FORCE ATTEMPT - Lockout Active. IP: {client_ip} has failed {fail_count} times. Remaining: {escalated_seconds}s"
     )
 
     return JSONResponse(
@@ -182,5 +182,5 @@ frontend_dir = os.path.join(base_dir, "frontend")
 if not os.path.exists(frontend_dir):
     os.makedirs(frontend_dir, exist_ok=True)
 
-# app.mount("/frontend", StaticFiles(directory="/siem-tool/frontend"), name="frontend")
+# app.mount("/frontend", StaticFiles(directory="/vharse-platform/frontend"), name="frontend")
 app.mount("/frontend", StaticFiles(directory=frontend_dir), name="frontend")

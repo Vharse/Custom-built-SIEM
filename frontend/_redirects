@@ -1,3 +1,4 @@
 
 https://vharse-portfolio.netlify.app/* https://vharse.com/:splat 301!
 http://vharse-portfolio.netlify.app/* https://vharse.com/:splat 301!
+/api/* https://custom-built-siem.onrender.com/api/:splat 200

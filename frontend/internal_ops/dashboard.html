@@ -27,15 +27,15 @@
     <main class="flex-1 w-full min-h-screen flex flex-col transition-all duration-300 lg:pl-64 pt-20 lg:pt-6 p-4 sm:p-6 lg:p-8 overflow-y-auto">
         <header class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6 flex-shrink-0">
             <div class="space-y-1">
-                <h2 class="text-3xl sm:text-3xl lg:text-4xl font-bold text-white tracking-tight" id="dashboard-title">System Overview</h2>
-                <p class="text-gray-500 text-xs sm:text-sm md:text-base font-mono tracking-tighter">
-                    Env: Production_Stable // Auth: Verified // User: logix
+                <h2 class="text-3xl sm:text-3xl font-bold text-white tracking-tight" id="dashboard-title">System Overview</h2>
+                <p class="text-gray-500 text-xs sm:text-sm font-mono tracking-tighter">
+                    Env: Production_Stable || Auth: Verified || User: vharse
                 </p>
             </div>
             <div id="connection-status"
                 class="flex items-center gap-2 px-3.5 py-2 sm:py-2.5 bg-emerald-500/10 border border-emerald-500/20 rounded-full self-start sm:self-auto">
                 <span class="w-2 h-2 bg-emerald-500 rounded-full animate-pulse"></span>
-                <span class="text-xs sm:text-sm text-emerald-500 font-bold uppercase font-mono tracking-wider">Backend_Linked</span>
+                <span class="text-xs text-emerald-500 font-bold uppercase font-mono tracking-wider">Backend_Linked</span>
             </div>
         </header>
 
@@ -48,32 +48,32 @@
                     <div
                         class="bg-[#111]/70 p-5 sm:p-6 rounded-lg border border-amber-500/20 shadow-xl relative overflow-hidden group">
                         <div class="absolute top-0 left-0 w-1 h-full bg-amber-500 transition-all duration-300"></div>
-                        <p class="text-gray-500 text-xs sm:text-sm uppercase font-bold tracking-widest mb-2">Incoming Packets</p>
+                        <p class="text-gray-500 text-xs uppercase tracking-widest mb-2">Incoming Packets</p>
                         <div class="flex items-baseline gap-2 flex-wrap">
-                            <h3 id="msg-count" class="text-3xl sm:text-4xl lg:text-5xl font-bold text-white font-mono">...</h3>
-                            <span class="text-emerald-500 text-xs sm:text-sm font-mono">Total_Logs</span>
+                            <h3 id="msg-count" class="text-2xl font-bold text-white font-mono">...</h3>
+                            <span class="text-emerald-500 text-xs font-mono">Total_Logs</span>
                         </div>
                     </div>
                     <div
                         class="bg-[#111] p-5 sm:p-6 rounded-lg border border-blue-500/20 shadow-xl relative overflow-hidden group">
                         <div class="absolute top-0 left-0 w-1 h-full bg-blue-500 transition-all duration-300"></div>
-                        <p class="text-gray-500 text-xs sm:text-sm uppercase font-bold tracking-widest mb-2">Audit Trail</p>
+                        <p class="text-gray-500 text-xs uppercase tracking-widest mb-2">Audit Trail</p>
                         <div class="flex items-baseline gap-2 flex-wrap">
-                            <h3 id="audit-count" class="text-3xl sm:text-4xl lg:text-5xl font-bold text-blue-500 font-mono">0</h3>
-                            <span class="text-blue-500 text-xs sm:text-sm font-mono">Operations</span>
+                            <h3 id="audit-count" class="text-2xl font-bold text-blue-500 font-mono">0</h3>
+                            <span class="text-blue-500 text-xs font-mono">Operations</span>
                         </div>
                     </div>
                     <div
                         class="bg-[#111] p-5 sm:p-6 rounded-lg border border-emerald-500/20 shadow-xl relative overflow-hidden group sm:col-span-2 lg:col-span-1">
                         <div class="absolute top-0 left-0 w-1 h-full bg-emerald-500 transition-all duration-300"></div>
-                        <p class="text-gray-500 text-xs sm:text-sm uppercase font-bold tracking-widest mb-2">Security Status</p>
+                        <p class="text-gray-500 text-xs uppercase tracking-widest mb-2">Security Status</p>
                         <div class="flex items-center gap-2 mt-2">
                             <span class="flex h-2.5 w-2.5 relative">
                                 <span
                                     class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
                                 <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
                             </span>
-                            <h3 class="text-base sm:text-lg lg:text-xl font-bold text-emerald-500 tracking-wider font-mono">HARDENED_KERNEL</h3>
+                            <h3 class="text-xs text-emerald-500 tracking-wider font-mono">HARDENED_KERNEL</h3>
                         </div>
                     </div>
                 </div>
@@ -83,7 +83,7 @@
                     <div class="bg-[#111] border border-emerald-500/20 rounded-lg p-4 sm:p-5 space-y-4 overflow-hidden">
                         <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-2 border-b border-emerald-500/20 pb-3">
                             <span
-                                class="text-white font-mono text-sm sm:text-base font-bold tracking-wider flex items-center gap-2">
+                                class="text-white font-mono text-xs tracking-wider flex items-center gap-2">
                                 <i class="fa-solid fa-envelope text-emerald-500/70"></i> INGRESS_STREAM_BUFFER
                             </span>
                             <span
@@ -94,15 +94,15 @@
                             <table class="w-full text-left border-collapse min-w-[320px]">
                                 <thead class="bg-black/60 text-xs text-gray-500 uppercase tracking-widest">
                                     <tr>
-                                        <th class="p-2.5 sm:p-3 font-bold border-b border-white/5">Sender</th>
-                                        <th class="p-2.5 sm:p-3 font-bold border-b border-white/5">Payload Snippet</th>
-                                        <th class="p-2.5 sm:p-3 font-bold border-b border-white/5 text-center">Action</th>
+                                        <th class="p-2.5 sm:p-3 border-b border-white/5">Sender</th>
+                                        <th class="p-2.5 sm:p-3 border-b border-white/5">Payload Snippet</th>
+                                        <th class="p-2.5 sm:p-3 border-b border-white/5 text-center">Action</th>
                                     </tr>
                                 </thead>
                                 <tbody id="overview-message-body-fallback"
                                     class="divide-y divide-white/5 text-xs sm:text-sm font-mono text-gray-400">
                                     <tr>
-                                        <td colspan="3" class="p-6 text-center text-gray-600 text-xs sm:text-sm">
+                                        <td colspan="3" class="p-6 text-center text-gray-600 text-xs">
                                             <i class="fa-solid fa-terminal animate-pulse mr-1 text-emerald-500/50"></i>
                                             Waiting for backend ingress thread compilation...
                                         </td>
@@ -115,7 +115,7 @@
                     <div class="bg-[#111] border border-blue-500/20 rounded-lg p-4 sm:p-6 space-y-4 overflow-hidden">
                         <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-2 border-b border-blue-500/20 pb-3">
                             <span
-                                class="text-white font-mono text-sm sm:text-base font-bold tracking-wider flex items-center gap-2">
+                                class="text-white font-mono text-xs tracking-wider flex items-center gap-2">
                                 <i class="fa-solid fa-shield-halved text-blue-500/70"></i> RASP_THREAT_MONITOR
                             </span>
                             <span
@@ -128,13 +128,13 @@
                                 <thead
                                     class="bg-black/60 text-xs text-gray-500 uppercase tracking-widest sticky top-0 z-10">
                                     <tr>
-                                        <th class="p-2.5 sm:p-3 font-bold border-b border-white/5">Event_Vector</th>
-                                        <th class="p-2.5 sm:p-3 font-bold border-b border-white/5">Source_IP</th>
-                                        <th class="p-2.5 sm:p-3 font-bold border-b border-white/5 text-center">Status</th>
+                                        <th class="p-2.5 sm:p-3 border-b border-white/5">Event_Vector</th>
+                                        <th class="p-2.5 sm:p-3 border-b border-white/5">Source_IP</th>
+                                        <th class="p-2.5 sm:p-3 border-b border-white/5 text-center">Status</th>
                                     </tr>
                                 </thead>
                                 <tbody id="overview-audit-body-fallback"
-                                    class="divide-y divide-white/5 text-xs sm:text-sm font-mono text-gray-400">
+                                    class="divide-y divide-white/5 text-xs font-mono text-gray-400">
                                     <tr>
                                         <td colspan="3" class="p-6 text-center text-gray-600 text-xs">
                                             <i
@@ -151,7 +151,7 @@
                 <div class="bg-[#111] border border-emerald-500/20 rounded-lg p-4 sm:p-5">
                     <div class="border-b border-white/5 pb-3 mb-4">
                         <span
-                            class="text-white font-mono text-sm sm:text-base font-bold tracking-wider flex items-center gap-2">
+                            class="text-white font-mono text-xs tracking-wider flex items-center gap-2">
                             <i class="fa-solid fa-sliders text-amber-500/70"></i> PERIMETER_OPERATIONAL_CONTROLS
                         </span>
                     </div>
@@ -159,22 +159,22 @@
                         <div
                             class="p-3 bg-black/40 border border-emerald-500/20 rounded-lg hover:border-white-500/20 transition-all">
                             <span class="text-gray-600 text-xs block uppercase">Pydantic Filtering</span>
-                            <span class="text-emerald-400 text-xs sm:text-sm font-bold uppercase">STricT_ENFORCED</span>
+                            <span class="text-emerald-400 text-xs uppercase">STricT_ENFORCED</span>
                         </div>
                         <div
                             class="p-3 bg-black/40 border border-blue-500/20 rounded-lg hover:border-white-500/20 transition-all">
                             <span class="text-gray-600 text-xs block uppercase">Audit Logging</span>
-                            <span class="text-blue-400 text-xs sm:text-sm font-bold uppercase">ASYNC_VAULTING</span>
+                            <span class="text-blue-400 text-xs uppercase">ASYNC_VAULTING</span>
                         </div>
                         <div
                             class="p-3 bg-black/40 border border-red-500/20 rounded-lg hover:border-white-500/20 transition-all">
                             <span class="text-gray-600 text-xs block uppercase">Session Handshake</span>
-                            <span class="text-red-400 text-xs sm:text-sm font-bold uppercase">HTTP_ONLY_COOKIE</span>
+                            <span class="text-red-400 text-xs uppercase">HTTP_ONLY_COOKIE</span>
                         </div>
                         <div
                             class="p-3 bg-black/40 border border-amber-500/20 rounded-lg hover:border-white-500/20 transition-all">
                             <span class="text-gray-600 text-xs block uppercase">Response Vector</span>
-                            <span class="text-amber-400 text-xs sm:text-sm font-bold uppercase">JSON_REST_KERNEL</span>
+                            <span class="text-amber-400 text-xs uppercase">JSON_REST_KERNEL</span>
                         </div>
                     </div>
                 </div>
@@ -191,15 +191,15 @@
                         <thead
                             class="bg-black/60 text-xs text-emerald-500 uppercase tracking-widest sticky top-0 z-10">
                             <tr>
-                                <th class="p-3 sm:p-4 font-bold border-b border-white/5">Name</th>
-                                <th class="p-3 sm:p-4 font-bold border-b border-white/5">Email</th>
-                                <th class="p-3 sm:p-4 font-bold border-b border-white/5">Payload / Message</th>
-                                <th class="p-3 sm:p-4 font-bold border-b border-white/5">Timestamp</th>
-                                <th class="p-3 sm:p-4 font-bold border-b border-white/5">Status</th>
-                                <th class="p-3 sm:p-4 font-bold border-b border-white/5 text-center w-32">Operation</th>
+                                <th class="p-3 sm:p-4 border-b border-white/5">Name</th>
+                                <th class="p-3 sm:p-4 border-b border-white/5">Email</th>
+                                <th class="p-3 sm:p-4 border-b border-white/5">Payload / Message</th>
+                                <th class="p-3 sm:p-4 border-b border-white/5">Timestamp</th>
+                                <th class="p-3 sm:p-4 border-b border-white/5">Status</th>
+                                <th class="p-3 sm:p-4 border-b border-white/5 text-center w-32">Operation</th>
                             </tr>
                         </thead>
-                        <tbody id="message-body" class="divide-y divide-white/5 text-xs sm:text-sm">
+                        <tbody id="message-body" class="divide-y divide-white/5 text-xs">
                         </tbody>
                     </table>
                 </div>
@@ -209,7 +209,7 @@
             <section id="panel-audit-logs" class="dashboard-panel hidden space-y-4">
                 <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-3 border-b border-white/5 pb-4 mb-2">
                     <div>
-                        <h3 class="text-white/50 text-xs sm:text-sm font-bold uppercase tracking-normal">SIEM_LOG_MASTER_REPOSITORY</h3>
+                        <h3 class="text-white/50 text-xs uppercase tracking-normal">SIEM_LOG_MASTER_REPOSITORY</h3>
                         <p class="text-gray-500 font-mono text-xs mt-1">Reviewing expanded forensic data-grid alerts and intercept contexts</p>
                     </div>
                     <button onclick="window.DashboardManager.loadAuditLogs()"
@@ -241,16 +241,16 @@
             <!-- Panel: Security Inbox -->
             <section id="panel-security-inbox" class="dashboard-panel hidden space-y-6">
                 <div class="border-b border-white/5 pb-4">
-                    <p class="text-gray-400 font-mono text-sm">Prioritized Security Inbox</p>
+                    <p class="text-gray-400 font-mono text-xs">Prioritized Security Inbox</p>
                 </div>
                 <div class="overflow-x-auto bg-gray-950 rounded-lg border border-red-500/20 w-full">
                     <table class="w-full text-left border-collapse min-w-[500px]">
                         <thead class="bg-black/60 text-xs text-red-500 uppercase tracking-widest">
                             <tr>
-                                <th class="p-3 sm:p-4 font-bold border-b border-white/5">Source_IP</th>
-                                <th class="p-3 sm:p-4 font-bold border-b border-white/5">Action_Vector</th>
-                                <th class="p-3 sm:p-4 font-bold border-b border-white/5 text-center">Status</th>
-                                <th class="p-3 sm:p-4 font-bold border-b border-white/5 text-center">Operation</th>
+                                <th class="p-3 sm:p-4 border-b border-white/5">Source_IP</th>
+                                <th class="p-3 sm:p-4 border-b border-white/5">Action_Vector</th>
+                                <th class="p-3 sm:p-4 border-b border-white/5 text-center">Status</th>
+                                <th class="p-3 sm:p-4 border-b border-white/5 text-center">Operation</th>
                             </tr>
                         </thead>
                         <tbody id="security-inbox-body" class="divide-y divide-white/5 text-xs sm:text-sm">
@@ -265,7 +265,7 @@
             <section id="panel-analytics" class="dashboard-panel hidden space-y-6">
                 <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-3 border-b border-white/5 pb-4 mb-2">
                     <div>
-                        <h3 class="text-white text-xs sm:text-sm font-bold uppercase tracking-widest">SYSTEM ANALYTICS</h3>
+                        <h3 class="text-white text-xs font-bold uppercase tracking-widest">SYSTEM ANALYTICS</h3>
                         <p class="text-gray-500 font-mono text-xs mt-0.5">Aggregated forensic insights, packet volume trends, and security threat vectors</p>
                     </div>
                     <button onclick="window.DashboardManager.renderAnalyticsCharts()"
@@ -282,7 +282,7 @@
                     </div>
                     <div class="bg-[#111] p-4 rounded border border-red-500/20 font-mono">
                         <p class="text-gray-500 text-xs uppercase font-bold tracking-widest mb-1">Active Firewall Drops</p>
-                        <h3 class="text-2xl font-bold text-red-400" id="analytics-alert-count">0</h3>
+                        <h3 class="text-xl font-bold text-red-400" id="analytics-alert-count">0</h3>
                         <span class="text-xs text-gray-600 block mt-1">INTERCEPTED_SIGNATURES</span>
                     </div>
                     <div class="bg-[#111] p-4 rounded border border-emerald-500/20 font-mono">
@@ -292,7 +292,7 @@
                     </div>
                     <div class="bg-[#111] p-4 rounded border border-amber-500/20 font-mono">
                         <p class="text-gray-500 text-xs uppercase font-bold tracking-widest mb-1">Monitored Vectors</p>
-                        <h3 class="text-2xl font-bold text-amber-400">CORE_API</h3>
+                        <h3 class="text-xl font-bold text-amber-400">CORE_API</h3>
                         <span class="text-xs text-gray-600 block mt-1">PORT_LISTENING</span>
                     </div>
                 </div>
@@ -301,7 +301,7 @@
                     <div class="bg-[#111] p-4 sm:p-5 rounded border border-emerald-500/20 flex flex-col items-center">
                         <div class="w-full border-b border-white/5 pb-2 mb-4 text-left">
                             <span
-                                class="text-gray-400 font-mono text-xs sm:text-sm uppercase font-bold tracking-wider flex items-center gap-1.5">
+                                class="text-gray-400 font-mono text-xs uppercase font-bold tracking-wider flex items-center gap-1.5">
                                 <i class="fa-solid fa-pie-chart text-red-500/70"></i> Distribution_Analysis
                             </span>
                         </div>
@@ -313,7 +313,7 @@
                     <div class="bg-[#111] p-4 sm:p-5 rounded border border-emerald-500/20">
                         <div class="w-full border-b border-white/5 pb-2 mb-4">
                             <span
-                                class="text-gray-400 font-mono text-xs sm:text-sm uppercase font-bold tracking-wider flex items-center gap-1.5">
+                                class="text-gray-400 font-mono text-xs uppercase font-bold tracking-wider flex items-center gap-1.5">
                                 <i class="fa-solid fa-timeline text-emerald-500/70"></i> Ingress_Timeline_24H
                             </span>
                         </div>
@@ -330,7 +330,7 @@
                 <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 border-b border-white/5 pb-4">
                     <div>
                         <h3 class="text-sm font-bold uppercase tracking-wider font-mono text-white">System Operational Profiles</h3>
-                        <p class="text-xs sm:text-sm text-gray-500 font-mono mt-0.5">Configure Layer-7 validation parameters and defensive posture metrics.</p>
+                        <p class="text-xs text-gray-500 font-mono mt-0.5">Configure Layer-7 validation parameters and defensive posture metrics.</p>
                     </div>
                     <span
                         class="px-2 py-0.5 rounded text-[9px] font-bold uppercase font-mono bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 tracking-widest self-start sm:self-auto">KERNEL_LOCKED</span>
@@ -528,7 +528,7 @@
                                 <div class="w-2 h-2 bg-red-500 rounded-full animate-pulse flex-shrink-0"></div>
                                 <h3 id="modal-alert-title"
                                     class="text-white font-mono text-xs font-bold tracking-tight uppercase truncate">
-                                    🚨 RASP_MULTIPLE_IP_VECTORS_DETECTED // INTERNAL_SYS_BUFFER
+                                    🚨 RASP_MULTIPLE_IP_VECTORS_DETECTED || INTERNAL_SYS_BUFFER
                                 </h3>
                             </div>
                             <button onclick="window.DashboardManager.closeForensicModal()"
@@ -563,7 +563,7 @@
                                 <div
                                     class="border border-white/5 bg-white/5 rounded-lg p-3 flex flex-col h-48 md:h-full overflow-hidden">
                                     <p
-                                        class="text-[10px] text-gray-500 mb-2 tracking-wider uppercase flex items-center gap-1 flex-shrink-0">
+                                        class="text-xs text-gray-500 mb-2 tracking-wider uppercase flex items-center gap-1 flex-shrink-0">
                                         <i class="fa-solid fa-user-ninja text-[9px]"></i> HUMAN ANALYST CONTEXT
                                     </p>
                                     <div id="human-notes-stream"
@@ -574,7 +574,7 @@
                                 <div
                                     class="border border-white/5 bg-black/50 rounded-lg p-3 flex flex-col h-48 md:h-full relative overflow-hidden">
                                     <p
-                                        class="text-[10px] text-blue-400 mb-2 tracking-wider uppercase flex items-center gap-1 flex-shrink-0">
+                                        class="text-xs text-blue-400 mb-2 tracking-wider uppercase flex items-center gap-1 flex-shrink-0">
                                         <i class="fa-solid fa-brain text-[9px]"></i> RASP_AI_FORENSIC_KERNEL
                                     </p>
                                     <div id="ai-forensic-pane"

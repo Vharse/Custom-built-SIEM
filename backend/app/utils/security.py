@@ -8,7 +8,8 @@ from dotenv import load_dotenv
 from fastapi import HTTPException, Request, status
 from sqlalchemy.orm import Session
 from app.models.audit import AuditLog
-from jose import jwt, exceptions
+import jwt
+from jwt import exceptions
 
 load_dotenv()
 
@@ -71,7 +72,7 @@ async def verify_admin(request: Request):
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED, detail="SESSION_EXPIRED"
         )
-    except exceptions.JWTError:
+    except exceptions.PyJWTError:
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED, detail="MALFORMED_TOKEN"
         )

@@ -1,6 +1,7 @@
 import logging
 import os
-from jose import jwt, exceptions
+import jwt
+from jwt import exceptions
 import json
 from datetime import datetime, timezone
 from fastapi import (
