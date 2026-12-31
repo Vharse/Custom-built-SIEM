@@ -146,19 +146,19 @@ document.addEventListener('DOMContentLoaded', () => {
 
                 if (btn) {
                     btn.disabled = true;
-                    btn.innerText = "DATA_VAULTED";
+                    btn.innerText = "MESSAGE SENT";
                 }
 
                 if (typeof Swal === 'undefined') {
                     console.error("CRITICAL: SweetAlert2 framework loading failure detected inside runtime instance context.");
-                    alert(">> TRANSMISSION_VERIFIED\nYour communication payload has been filtered, sanitized, and safely committed to the security vault.");
+                    alert("TRANSMISSION_VERIFIED\nThanks for reaching-out I'll get back to you shortly.");
                     window.location.reload();
                     return;
                 }
 
                 await Swal.fire({
                     title: '<span style="font-family: \'JetBrains Mono\', monospace; color: #10b981; font-size: 16px; font-weight: bold; tracking-wide;">>> TRANSMISSION_VERIFIED</span>',
-                    html: '<p style="font-family: \'Space Grotesk\', sans-serif; color: #9ca3af; font-size: 13px;">Your communication payload has been filtered, sanitized, and safely committed to the security vault.</p>',
+                    html: '<p style="font-family: \'Space Grotesk\', sans-serif; color: #9ca3af; font-size: 13px;">Thanks for reaching-out I will get back to you shortly.</p>',
                     background: '#0a0a0a',
                     icon: 'success',
                     iconColor: '#10b981',
