@@ -364,7 +364,6 @@ function openReportModal(type) {
 	    './resources/screenshots/zt_api_gateway_tentant_identifier.png',
 	    './resources/screenshots/zt_api_gateway_success.png',
 	    './resources/screenshots/zt_api_gateway_ratelimit.png',
-	    './resources/screenshots/zt_api_gateway_redis_tracking.png',
 
         ];
 
