@@ -353,7 +353,7 @@ function openReportModal(type) {
           [SUCCESS] DevSecOps Quality Gate compliant. Deployment authorized.</pre>
         `;
     } else if (type === 'access_control') {
-        title.textContent = 'ZERO TRUST ACCESS CONTROL AUDIT';
+        title.textContent = 'ZERO TRUST API GATEWAY AUDIT';
 
         const accessImages = [
             './resources/screenshots/access-control1.png',

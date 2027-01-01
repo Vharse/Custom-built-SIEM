@@ -1,6 +1,7 @@
+
 <!doctype html>
 <html lang="en">
-
+http://127.0.0.1:8080/frontend/index.html#home
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -44,13 +45,15 @@
   <!--Navbar -->
   <nav
     class="fixed w-full z-20 top-0 start-0 bg-[#0f0f0f]/90 backdrop-blur-md border-b border-emerald-500/10 transition-all duration-300 ease-in-out px-6 py-2">
-    <div class="max-w-screen-xl flex flex-wrap items-center justify-between mx-auto lg:py-4">
+    <div class="w-full max-w-screen-xl flex flex-wrap items-center justify-between mx-auto lg:py-4">
 
       <!-- Brand Logo -->
-      <a href="#home" class="flex items-center space-x-3 rtl:space-x-reverse">
-	<img src="./resources/img/vharse_logo.jpeg" alt="vharse logo" loading="eager" decoding="async"
-	class="w-10 rounded-sm"
+      <div class="max-w-[90%]">
+      <a href="#home" class="flex items-center space-x-4 rtl:space-x-reverse">
+	<img src="./resources/img/vharse_logo.png" alt="vharse logo" loading="eager" decoding="async"
+	class="w-8">
       </a>
+      </div>
 
       <!-- Menu Toggle Button -->
       <button data-collapse-toggle="navbar-default" type="button" id="menu-btn"
@@ -65,7 +68,7 @@
       <!-- Navigation Links Container -->
       <div class="hidden w-full lg:block lg:w-auto transition-all duration-300 ease-in-out" id="navbar-default">
         <ul
-          class="font-medium text-[14px] flex flex-col p-4 lg:p-0 mt-4 rounded-xl border border-emerald-500/10 bg-[#141414] lg:flex-row lg:space-x-4 rtl:space-x-reverse lg:mt-0 lg:border-0 lg:bg-transparent">
+          class="font-medium text-[14px] flex flex-col p-4 lg:p-0 mt-4 rounded-xl border border-emerald-500/10 lg:flex-row lg:space-x-6 rtl:space-x-reverse lg:mt-0 lg:border-0 lg:bg-transparent">
           <li>
             <a href="#home"
               class="block py-2 px-3 text-emerald-500 font-semibold rounded hover:bg-emerald-500/10 md:hover:bg-transparent md:border-0 md:hover:text-emerald-400 md:py-1 transition-colors"
@@ -96,7 +99,7 @@
   </nav>
 
   <!-- Hero Section -->
-  <section class="reveal flex items-center justify-center px-8 mt-14 overflow-hidden scroll-mt-18 bg-[#0f0f0f]" id="home">
+  <section class="reveal flex items-center justify-center px-8 pt-10 lg:mt-14 overflow-hidden scroll-mt-18 bg-[#0f0f0f]" id="home">
     <div class="max-w-7xl mx-auto w-full grid gap-10 items-center py-14 md:grid-cols-1 lg:grid-cols-2">
       <div class="space-y-4 z-10 order-2 lg:order-1">
         <div class="space-y-1 text-center">
@@ -188,7 +191,6 @@
 	  </div>
 	</div>
       </div>
-    </div>
   </section>
 
   <!-- Projects Section -->
@@ -236,7 +238,7 @@
             </a>
             <button data-report="siem"
               class="btn-open-report text-[11px] mono bg-white/5 hover:bg-emerald-500/20 hover:text-emerald-400 border border-white/10 text-white px-3 py-1.5 rounded-xs transition cursor-pointer">
-              View <i class="fa-solid fa-file-lines ml-1"></i>
+              Proof<i class="fa-solid fa-file-lines ml-1"></i>
             </button>
           </div>
         </div>
@@ -276,7 +278,7 @@
             </a>
             <button data-report="devsecops"
               class="btn-open-report text-[11px] mono bg-white/5 hover:bg-emerald-500/20 hover:text-emerald-400 border border-white/10 text-white px-3 py-1.5 rounded-xs transition cursor-pointer">
-              View <i class="fa-solid fa-terminal ml-1"></i>
+              Proof<i class="fa-solid fa-terminal ml-1"></i>
             </button>
           </div>
         </div>
@@ -289,7 +291,7 @@
           <div class="flex justify-between items-center mb-3">
             <span
               class="text-[10px] mono text-emerald-400 bg-emerald-950/60 border border-emerald-500/20 px-2 py-0.5 rounded-xs">DOCUMENTED</span>
-            <span class="text-xs text-gray-500 mono">ZeroTrust API Gateway / Pentesting</span>
+            <span class="text-xs text-gray-500 mono">ZT API Gateway / Pentesting</span>
           </div>
           <h3 class="text-lg font-bold text-white mono mb-2">ZT API Gateway & Pentest Audit</h3>
           <p class="text-white/60 text-xs leading-relaxed mono">
@@ -317,7 +319,7 @@
             </a>
             <button data-report="access_control"
               class="btn-open-report text-[11px] mono bg-white/5 hover:bg-emerald-500/20 hover:text-emerald-400 border border-white/10 text-white px-3 py-1.5 rounded-xs transition cursor-pointer">
-              View <i class="fa-solid fa-file-pdf ml-1"></i>
+              Proof<i class="fa-solid fa-file-pdf ml-1"></i>
             </button>
           </div>
         </div>

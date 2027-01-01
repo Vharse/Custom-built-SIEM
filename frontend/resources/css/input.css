@@ -153,7 +153,7 @@ html {
   #static-logo-bg {
     position: fixed;
     inset: 0;
-    background-image: url("../img/vharse_logo.jpeg");
+    background-image: url("../img/vharse_logo.png");
     background-repeat: no-repeat;
     background-position: center;
     background-size: 320px;
