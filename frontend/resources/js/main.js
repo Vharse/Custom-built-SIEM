@@ -372,13 +372,13 @@ function openReportModal(type) {
         content.innerHTML = `
           ${galleryHtml}
 
-          <p class="text-white font-bold">Vulnerability Target: OWASP Juice Shop & Custom Web App</p>
+          <p class="text-white font-bold">Vulnerability Target:Custom Web App</p>
           <p class="text-gray-400">Identified and remediated Broken Access Controls, Stored XSS payloads, and SQL Injection bypass patterns. Enforced strict server-side authentication with Pydantic type casting and zero client-side trust assumptions.</p>
 
-          <p class="text-white font-bold mt-2">Remediation Evidence:</p>
-          <pre class="bg-black p-3 border border-emerald-500/20 text-emerald-400 rounded text-[11px] overflow-x-auto">[AUDIT] Payload Tested: ' OR 1=1 -- (BLOCKED by Pydantic)
-          [AUDIT] Payload Tested: &lt;script&gt;alert(1)&lt;/script&gt; (SANITIZED)
-          [STATUS] Server-side authorization rules enforced. Risk Score: 0/10</pre>
+          <p class="text-white font-bold mt-2">Evidence:</p>
+          <pre class="bg-black p-3 border border-emerald-500/20 text-emerald-400 rounded text-[11px] overflow-x-auto">[AUDIT] Unauthenticated / Missing JWT Request (401 Unauthorized)
+	    [AUDIT] Cross-Tenant Object Access / BOLA Attempt (403 Forbidden via RLS)
+	    [STATUS] OAuth 2.1, mTLS & Redis Rate-Limiting Enforced. Grafana Alerts Active.</pre>
         `;
     }
 
