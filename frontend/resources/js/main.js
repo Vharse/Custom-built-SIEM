@@ -334,7 +334,8 @@ function openReportModal(type) {
             'resources/screenshots/devsecops_structure.png',
             'resources/screenshots/devsecops_dos_evidence1.png',
             'resources/screenshots/devsecops_dos_evidence2.png',
-            'resources/screenshots/devsecops_dos_evidence3.png',  
+            'resources/screenshots/devsecops_dos_evidence3.png',
+	    'resources/screenshots/devsecops_deploy_log.png',
         ];
 
         const galleryHtml = typeof renderImageGallery === 'function' ? renderImageGallery(devsecopsImages) : '';
@@ -352,11 +353,18 @@ function openReportModal(type) {
           [SUCCESS] DevSecOps Quality Gate compliant. Deployment authorized.</pre>
         `;
     } else if (type === 'access_control') {
-        title.textContent = 'ZERO TRUST ACCESS CONTROL AUDIT';
+        title.textContent = 'ZERO TRUST API GATEWAY AUDIT';
 
         const accessImages = [
             './resources/screenshots/access-control1.png',
             './resources/screenshots/access-control2.png',
+	    './resources/screenshots/zt_api_gateway_dept_claim.png',
+	    './resources/screenshots/zt_api_gateway_jti_claim.png',
+	    './resources/screenshots/zt_api_gateway_tentant_resources.png',
+	    './resources/screenshots/zt_api_gateway_tentant_identifier.png',
+	    './resources/screenshots/zt_api_gateway_success.png',
+	    './resources/screenshots/zt_api_gateway_ratelimit.png',
+
         ];
 
         const galleryHtml = typeof renderImageGallery === 'function' ? renderImageGallery(accessImages) : '';
@@ -364,13 +372,13 @@ function openReportModal(type) {
         content.innerHTML = `
           ${galleryHtml}
 
-          <p class="text-white font-bold">Vulnerability Target: OWASP Juice Shop & Custom Web App</p>
+          <p class="text-white font-bold">Vulnerability Target:Custom Web App</p>
           <p class="text-gray-400">Identified and remediated Broken Access Controls, Stored XSS payloads, and SQL Injection bypass patterns. Enforced strict server-side authentication with Pydantic type casting and zero client-side trust assumptions.</p>
 
-          <p class="text-white font-bold mt-2">Remediation Evidence:</p>
-          <pre class="bg-black p-3 border border-emerald-500/20 text-emerald-400 rounded text-[11px] overflow-x-auto">[AUDIT] Payload Tested: ' OR 1=1 -- (BLOCKED by Pydantic)
-          [AUDIT] Payload Tested: &lt;script&gt;alert(1)&lt;/script&gt; (SANITIZED)
-          [STATUS] Server-side authorization rules enforced. Risk Score: 0/10</pre>
+          <p class="text-white font-bold mt-2">Evidence:</p>
+          <pre class="bg-black p-3 border border-emerald-500/20 text-emerald-400 rounded text-[11px] overflow-x-auto">[AUDIT] Unauthenticated / Missing JWT Request (401 Unauthorized)
+	    [AUDIT] Cross-Tenant Object Access / BOLA Attempt (403 Forbidden via RLS)
+	    [STATUS] OAuth 2.1, mTLS & Redis Rate-Limiting Enforced. Grafana Alerts Active.</pre>
         `;
     }
 
@@ -637,3 +645,26 @@ function closeCertModal() {
 
 window.openCertModal = openCertModal;
 window.closeCertModal = closeCertModal;
+
+// Logo Background Sticky wrapper
+const staticLogoBg = document.getElementById('static-logo-bg');
+const logoSections = document.querySelectorAll('section[data-logo-bg]');
+const activeLogoSections = new Set();
+
+if (staticLogoBg && logoSections.length > 0) {
+    const logoObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+                activeLogoSections.add(entry.target);
+            } else {
+                activeLogoSections.delete(entry.target);
+            }
+        });
+        staticLogoBg.classList.toggle('is-visible', activeLogoSections.size > 0);
+    }, {
+        rootMargin: '-35% 0px -35% 0px',
+        threshold: 0
+    });
+
+    logoSections.forEach((section) => logoObserver.observe(section));
+}
