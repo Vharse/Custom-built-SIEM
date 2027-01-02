@@ -1,4 +1,6 @@
+import hmac
 import logging
+import time
 from fastapi import APIRouter, Depends, HTTPException, Request, status, Response
 from sqlalchemy.orm import Session
 from app.dependencies import get_db
@@ -7,8 +9,6 @@ from app.models.audit import AuditLog
 from app.schemas.inquiry import ContactRequest as PublicInquirySubmit
 from app.security.defenders import sanitize_input_text
 from app.utils.security import generate_csrf_token
-from app.utils.security import generate_csrf_token  # Enforces aligned module paths
-import hmac
 
 router = APIRouter(tags=["Public Handshakes"])
 security_logger = logging.getLogger("security_audit")
@@ -35,7 +35,7 @@ async def initialize_public_session(response: Response):
 
 
 @router.post("/submit-inquiry")
-async def handle_inquiry(
+def handle_inquiry(
     request: Request, payload: PublicInquirySubmit, db: Session = Depends(get_db)
 ):
     csrf_header = request.headers.get("X-CSRF-Token")
@@ -67,18 +67,22 @@ async def handle_inquiry(
     clean_email = sanitize_input_text(payload.email).strip()[:150]
     clean_msg = sanitize_input_text(payload.message).strip()
 
+    t0 = time.perf_counter()
     try:
         new_inquiry = Inquiry(
             name=clean_name, email=clean_email, message=clean_msg, is_read=False
         )
         db.add(new_inquiry)
         db.commit()
+        elapsed_ms = (time.perf_counter() - t0) * 1000
+        security_logger.info(f"INQUIRY_COMMIT_MS: {elapsed_ms:.1f}")
         return {"status": "SUCCESS", "detail": "Payload verified and stored safely."}
 
     except Exception as db_err:
         db.rollback()
+        elapsed_ms = (time.perf_counter() - t0) * 1000
         security_logger.error(
-            f"DATABASE_FAULT: Contact record storage exception: {str(db_err)}"
+            f"DATABASE_FAULT ({elapsed_ms:.1f}ms): Contact record storage exception: {str(db_err)}"
         )
         raise HTTPException(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
