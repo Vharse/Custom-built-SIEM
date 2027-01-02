@@ -1,5 +1,6 @@
 
-FROM node:22-bookworm-slim AS frontend-builder
+#FROM node:22-bookworm-slim AS frontend-builder
+FROM node:22-bookworm-slim@sha256:c88745c2d38bc82ba20d2bdfdb18423b1d2b8968dbcfc6dbae140044ed14b31e AS frontend-builder
 WORKDIR /vharse-platform
 
 COPY package*.json ./

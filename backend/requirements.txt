@@ -17,7 +17,6 @@ cryptography==51.0.1
 Deprecated==3.0.1
 distro==1.9.0
 dnspython==2.9.2
-ecdsa==0.19.2
 email-validator==2.4.0
 fastapi==0.165.2
 frozenlist==1.8.0
@@ -35,7 +34,6 @@ MarkupSafe==3.0.4
 maxminddb==3.3.0
 multidict==7.2.1
 packaging==26.4
-passlib==1.9.6
 propcache==0.5.4
 pyasn1==0.6.5
 pyasn1_modules==0.4.2
