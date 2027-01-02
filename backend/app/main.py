@@ -42,7 +42,11 @@ app.state.limiter = limiter
 app.add_middleware(SecurityHeadersMiddleware)
 
 allowed_origins = os.getenv("ALLOWED_ORIGINS", "").split(",")
-allowed_origins = [origin.strip() for origin in allowed_origins if origin.strip()]
+allowed_origins = [
+    origin.strip().rstrip("/").lower()
+    for origin in allowed_origins
+    if origin.strip()
+]
 
 if not allowed_origins:
     allowed_origins = [
