@@ -1,6 +1,7 @@
 import hmac
 import time
 import os
+from urllib.parse import urlparse
 from datetime import datetime, timedelta, timezone
 from fastapi import APIRouter, Depends, Request, Response, HTTPException, status
 from fastapi.responses import JSONResponse
@@ -84,10 +85,19 @@ async def login(
 
     origin = request.headers.get("Origin")
     referer = request.headers.get("Referer")
-    trusted_boundary = "http://127.0.0.1:8080"
+
+    raw_origins = os.getenv("ALLOWED_ORIGINS", "")
+    allowed_origins = {
+        o.strip().rstrip("/").lower()
+        for o in raw_origins.split(",")
+        if o.strip()
+    }
+    if not allowed_origins:
+        allowed_origins = {"http://127.0.0.1:8080", "http://localhost:8080"}
 
     if origin:
-        if origin != trusted_boundary:
+        origin_norm = origin.strip().rstrip("/").lower()
+        if origin_norm not in allowed_origins:
             uvicorn_logger.critical(
                 f"🚨 SECURITY_ALERT: Auth Origin Mismatch! Origin={origin} from IP={client_ip}"
             )
@@ -96,7 +106,13 @@ async def login(
                 detail="ZERO_TRUST_ENFORCEMENT: Origin Boundary Violation.",
             )
     elif referer:
-        if not referer.startswith(trusted_boundary):
+        parsed_ref = urlparse(referer)
+        ref_origin = (
+            f"{parsed_ref.scheme}://{parsed_ref.netloc}".rstrip("/").lower()
+            if parsed_ref.scheme and parsed_ref.netloc
+            else ""
+        )
+        if ref_origin not in allowed_origins:
             uvicorn_logger.critical(
                 f"🚨 SECURITY_ALERT: Auth Referer Mismatch! Referer={referer} from IP={client_ip}"
             )
