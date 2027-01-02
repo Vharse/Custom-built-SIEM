@@ -157,7 +157,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 }
 
                 await Swal.fire({
-                    title: '<span style="font-family: \'JetBrains Mono\', monospace; color: #10b981; font-size: 16px; font-weight: bold; tracking-wide;"TRANSMISSION_VERIFIED</span>',
+                    title: '<span style="font-family: \'JetBrains Mono\', monospace; color: #10b981; font-size: 16px; font-weight: bold; tracking-wide;>"TRANSMISSION_VERIFIED</span>',
                     html: '<p style="font-family: \'Space Grotesk\', sans-serif; color: #9ca3af; font-size: 13px;">Thanks for reaching out, I will get back to you shortly...</p>',
                     background: '#0a0a0a',
                     icon: 'success',
