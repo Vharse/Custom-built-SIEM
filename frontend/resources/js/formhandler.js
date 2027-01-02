@@ -141,7 +141,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     auditForm.reset();
                     console.log(">> Ingestion successful. Flushing input forms.");
                 } catch (resetErr) {
-                    console.warn("Input reset context intercepted a layout drop bounce:", resetErr);
+                    console.warn(">> Input reset context intercepted a layout drop bounce:", resetErr);
                 }
 
                 if (btn) {
@@ -151,14 +151,14 @@ document.addEventListener('DOMContentLoaded', () => {
 
                 if (typeof Swal === 'undefined') {
                     console.error("CRITICAL: SweetAlert2 framework loading failure detected inside runtime instance context.");
-                    alert("TRANSMISSION_VERIFIED\nThanks for reaching-out I'll get back to you shortly.");
+                    alert("TRANSMISSION_VERIFIED\nThanks for reaching out, I'll get back to you shortly...");
                     window.location.reload();
                     return;
                 }
 
                 await Swal.fire({
-                    title: '<span style="font-family: \'JetBrains Mono\', monospace; color: #10b981; font-size: 16px; font-weight: bold; tracking-wide;">>> TRANSMISSION_VERIFIED</span>',
-                    html: '<p style="font-family: \'Space Grotesk\', sans-serif; color: #9ca3af; font-size: 13px;">Thanks for reaching-out I will get back to you shortly.</p>',
+                    title: '<span style="font-family: \'JetBrains Mono\', monospace; color: #10b981; font-size: 16px; font-weight: bold; tracking-wide;"TRANSMISSION_VERIFIED</span>',
+                    html: '<p style="font-family: \'Space Grotesk\', sans-serif; color: #9ca3af; font-size: 13px;">Thanks for reaching out, I will get back to you shortly...</p>',
                     background: '#0a0a0a',
                     icon: 'success',
                     iconColor: '#10b981',
